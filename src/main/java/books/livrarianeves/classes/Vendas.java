@@ -1,6 +1,6 @@
 package books.livrarianeves.classes;
 
-import java.time.LocalDate;
+import java.sql.Date;
 
 /**
  * classe para o registro
@@ -13,7 +13,7 @@ public class Vendas {
    private int id;
    private String comprador;
    private String vendedor;
-   private LocalDate data;
+   private Date data;
    private double valorTotal;
    
    // construtores
@@ -29,7 +29,7 @@ public class Vendas {
        return vendedor;
    }
    
-   public LocalDate getData(){
+   public Date getData(){
        return data;
    }
    
@@ -49,7 +49,7 @@ public class Vendas {
        this.vendedor = vendedor;
    }
 
-   public void setData(LocalDate data){
+   public void setData(Date data){
        this.data = data;
    }
    
