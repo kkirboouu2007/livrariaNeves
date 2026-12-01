@@ -53,7 +53,7 @@ public class vendasVIEW extends javax.swing.JFrame {
 
             },
             new String [] {
-                "ID", "Comprador", "Vendedor", "Data", "ValorTotal"
+                "ID", "Comprador (ID)", "Vendedor (ID)", "Data", "ValorTotal"
             }
         ) {
             boolean[] canEdit = new boolean [] {

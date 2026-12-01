@@ -12,12 +12,12 @@ import java.time.LocalDate;
 public class Livros {
     // atributos
     private int id;
+    private int editoraId;
     private String nome;
     private String autoria;
-    private String editora;
     private String genero;
     private double preco;
-    private int isbn;
+    private String isbn;
     private int estoque;
     
     // construtores
@@ -33,8 +33,8 @@ public class Livros {
         return autoria;
     }
     
-    public String getEditora(){
-        return editora;
+    public int getEditoraId(){
+        return editoraId;
     }
     
     public String getGenero(){
@@ -45,7 +45,7 @@ public class Livros {
         return preco;
     }
     
-    public int getIsbn(){
+    public String getIsbn(){
         return isbn;
     }
     
@@ -65,8 +65,8 @@ public class Livros {
         this.autoria = autoria;
     }
     
-    public void setEditora(String editora){
-        this.editora = editora;
+    public void setEditora(int editora){
+        this.editoraId = editoraId;
     }
     
     public void setGenero(String genero){
@@ -77,7 +77,7 @@ public class Livros {
         this.preco = preco;
     }
     
-    public void setIsbn(int isbn){
+    public void setIsbn(String isbn){
         this.isbn = isbn;
     }
     

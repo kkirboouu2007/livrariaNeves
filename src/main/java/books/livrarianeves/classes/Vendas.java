@@ -11,8 +11,8 @@ import java.sql.Date;
 public class Vendas {
    // atributos
    private int id;
-   private String comprador;
-   private String vendedor;
+   private int compradorId;
+   private int vendedorId;
    private Date data;
    private double valorTotal;
    
@@ -21,12 +21,12 @@ public class Vendas {
        return id;
    }
    
-   public String getComprador(){
-       return comprador;
+   public int getCompradorId(){
+       return compradorId;
    }
    
-   public String getVendedor(){
-       return vendedor;
+   public int getVendedorId(){
+       return vendedorId;
    }
    
    public Date getData(){
@@ -41,12 +41,12 @@ public class Vendas {
        this.id = id;
    }
    
-   public void setComprador(String comprador){
-       this.comprador = comprador;
+   public void setCompradorId(int compradorId){
+       this.compradorId = compradorId;
    }
    
-   public void setVendedor(String vendedor){
-       this.vendedor = vendedor;
+   public void setVendedorId(int vendedorId){
+       this.vendedorId = vendedorId;
    }
 
    public void setData(Date data){

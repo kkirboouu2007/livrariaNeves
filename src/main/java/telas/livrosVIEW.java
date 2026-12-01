@@ -54,7 +54,7 @@ public class livrosVIEW extends javax.swing.JFrame {
 
             },
             new String [] {
-                "ID", "Nome", "Autoria", "Editora", "Genero", "Preco", "ISBN", "Estoque"
+                "ID", "EditoraID", "Nome", "Autoria", "Genero", "Preco", "ISBN", "Estoque"
             }
         ) {
             boolean[] canEdit = new boolean [] {
