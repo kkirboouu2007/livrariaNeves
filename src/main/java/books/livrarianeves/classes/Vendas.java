@@ -58,8 +58,7 @@ public class Vendas {
    }
    
    // TODO
-   public double calcularTotal(){
-       return 0;
-       // ...
+   public void calcularTotal(){
+       //...
    }
 }

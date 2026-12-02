@@ -11,7 +11,7 @@ public class Clientes {
     private int id;
     private String nome;
     private String endereco;
-    private int telefone;
+    private String telefone;
     private String email;
     
     // construtores
@@ -29,7 +29,7 @@ public class Clientes {
         return endereco;
     }
     
-    public int getTelefone(){
+    public String getTelefone(){
         return telefone;
     }
     
@@ -49,7 +49,7 @@ public class Clientes {
         this.endereco = endereco;
     }
     
-    public void setTelefone(int telefone){
+    public void setTelefone(String telefone){
         this.telefone = telefone;
     }
     

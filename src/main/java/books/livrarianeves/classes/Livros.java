@@ -1,7 +1,5 @@
 package books.livrarianeves.classes;
 
-import java.time.LocalDate;
-
 /**
  * classe para registro
  * de informações pertinentes
@@ -65,7 +63,7 @@ public class Livros {
         this.autoria = autoria;
     }
     
-    public void setEditora(int editora){
+    public void setEditora(int editoraId){
         this.editoraId = editoraId;
     }
     

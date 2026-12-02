@@ -5,6 +5,7 @@ package books.livrarianeves.classes;
  * de informações referentes
  * ao livros vendidos em
  * uma dada venda
+ * 
  * @author gabriel
  */
 public class ItemVenda {
