@@ -8,7 +8,6 @@ telas/clientesVIEW$1.class
 telas/funcionariosVIEW$3.class
 telas/loginVIEW$1.class
 telas/editorasVIEW.class
-telas/cadastroVIEW$1.class
 telas/editorasVIEW$3.class
 books/livrarianeves/classes/ItemVenda.class
 telas/livrosVIEW$2.class
@@ -17,16 +16,17 @@ books/livrarianeves/classes/Livros.class
 telas/editorasVIEW$4.class
 telas/dashboardVIEW$4.class
 telas/editorasVIEW$1.class
-telas/cadastroVIEW$2.class
 telas/funcionariosVIEW.class
+telas/cadastroEditoraVIEW$1.class
 telas/clientesVIEW$2.class
 telas/vendasVIEW$3.class
 telas/dashboardVIEW$1.class
 telas/funcionariosVIEW$1.class
 telas/loginVIEW$3.class
 telas/vendasVIEW.class
+telas/cadastroEditoraVIEW.class
 telas/funcionariosVIEW$4.class
-telas/cadastroVIEW.class
+telas/cadastroEditoraVIEW$2.class
 telas/vendasVIEW$4.class
 telas/loginVIEW.class
 telas/vendasVIEW$1.class
