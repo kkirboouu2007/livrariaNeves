@@ -1,8 +1,9 @@
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/GUIForms/JFrame.java to edit this template
- */
 package telas;
+
+import books.livrarianeves.classes.Editora;
+import books.livrarianeves.classes.EditoraDAO;
+import java.util.List;
+import javax.swing.table.DefaultTableModel;
 
 /**
  *
@@ -10,10 +11,7 @@ package telas;
  */
 public class editorasVIEW extends javax.swing.JFrame {
 
-    /**
-     * Creates new form funcionariosVIEW
-     */
-    public editorasVIEW() {
+    public editorasVIEW() {        
         initComponents();
     }
 
@@ -29,7 +27,7 @@ public class editorasVIEW extends javax.swing.JFrame {
         jPanel1 = new javax.swing.JPanel();
         lblTitulo = new javax.swing.JLabel();
         jScrollPane1 = new javax.swing.JScrollPane();
-        tblFuncionarios = new javax.swing.JTable();
+        tblEditoras = new javax.swing.JTable();
         btnAtualizar = new javax.swing.JButton();
         btnCadastrar = new javax.swing.JButton();
         btnExcluir = new javax.swing.JButton();
@@ -47,24 +45,24 @@ public class editorasVIEW extends javax.swing.JFrame {
         lblTitulo.setFont(new java.awt.Font("Liberation Sans", 1, 24)); // NOI18N
         lblTitulo.setText("Quadro de Editoras");
 
-        tblFuncionarios.setFont(new java.awt.Font("Liberation Sans", 0, 13)); // NOI18N
-        tblFuncionarios.setModel(new javax.swing.table.DefaultTableModel(
-            new Object [][] {
+        tblEditoras.setFont(new java.awt.Font("Liberation Sans", 0, 13)); // NOI18N
+        String[] colunas = { "ID", "Nome", "Telefone", "E-mail" };
+        DefaultTableModel modelo = new DefaultTableModel(colunas, 0);
 
-            },
-            new String [] {
-                "ID", "Nome", "Telefone", "E-mail"
-            }
-        ) {
-            boolean[] canEdit = new boolean [] {
-                false, false, false, false
+        List<Editora> editoras = EditoraDAO.Listar();
+
+        for(int i = 0; i < editoras.size(); i++) {
+            Editora editora = editoras.get(i);
+            String[] linha = {
+                String.valueOf(editora.getId()),
+                editora.getNome(),
+                editora.getTelefone(),
+                editora.getEmail()
             };
-
-            public boolean isCellEditable(int rowIndex, int columnIndex) {
-                return canEdit [columnIndex];
-            }
-        });
-        jScrollPane1.setViewportView(tblFuncionarios);
+            modelo.addRow(linha);
+        }
+        tblEditoras.setModel(modelo);
+        jScrollPane1.setViewportView(tblEditoras);
 
         btnAtualizar.setBackground(new java.awt.Color(215, 198, 9));
         btnAtualizar.setFont(new java.awt.Font("Liberation Sans", 1, 18)); // NOI18N
@@ -153,6 +151,7 @@ public class editorasVIEW extends javax.swing.JFrame {
     private void btnCadastrarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnCadastrarActionPerformed
         cadastroEditoraVIEW novaEditora = new cadastroEditoraVIEW();
         novaEditora.setVisible(true);
+        this.dispose();
     }//GEN-LAST:event_btnCadastrarActionPerformed
 
     private void btnVoltarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnVoltarActionPerformed
@@ -205,6 +204,6 @@ public class editorasVIEW extends javax.swing.JFrame {
     private javax.swing.JPanel jPanel1;
     private javax.swing.JScrollPane jScrollPane1;
     private javax.swing.JLabel lblTitulo;
-    private javax.swing.JTable tblFuncionarios;
+    private javax.swing.JTable tblEditoras;
     // End of variables declaration//GEN-END:variables
 }

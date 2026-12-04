@@ -4,6 +4,11 @@
  */
 package telas;
 
+import books.livrarianeves.classes.Funcionarios;
+import books.livrarianeves.classes.FuncionariosDAO;
+import java.util.List;
+import javax.swing.table.DefaultTableModel;
+
 /**
  *
  * @author gabriel
@@ -48,22 +53,22 @@ public class funcionariosVIEW extends javax.swing.JFrame {
         lblTitulo.setText("Quadro de Funcionários");
 
         tblFuncionarios.setFont(new java.awt.Font("Liberation Sans", 0, 13)); // NOI18N
-        tblFuncionarios.setModel(new javax.swing.table.DefaultTableModel(
-            new Object [][] {
+        String[] colunas = { "ID", "Nome", "Telefone", "E-mail" };
+        DefaultTableModel modelo = new DefaultTableModel(colunas, 0);
 
-            },
-            new String [] {
-                "ID", "Nome", "Cargo", "Username"
-            }
-        ) {
-            boolean[] canEdit = new boolean [] {
-                false, false, false, false
+        List<Funcionarios> funcionarios = FuncionariosDAO.Listar();
+
+        for(int i = 0; i < funcionarios.size(); i++) {
+            Funcionarios funcionario = funcionarios.get(i);
+            String[] linha = {
+                String.valueOf(funcionario.getId()),
+                funcionario.getNome(),
+                funcionario.getCargo(),
+                funcionario.getUsername()
             };
-
-            public boolean isCellEditable(int rowIndex, int columnIndex) {
-                return canEdit [columnIndex];
-            }
-        });
+            modelo.addRow(linha);
+        }
+        tblFuncionarios.setModel(modelo);
         jScrollPane1.setViewportView(tblFuncionarios);
 
         btnAtualizar.setBackground(new java.awt.Color(215, 198, 9));
@@ -151,7 +156,9 @@ public class funcionariosVIEW extends javax.swing.JFrame {
     }// </editor-fold>//GEN-END:initComponents
 
     private void btnCadastrarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnCadastrarActionPerformed
-        // TODO add your handling code here:
+        cadastroFuncionariosVIEW cadastroFuncionario = new cadastroFuncionariosVIEW();
+        cadastroFuncionario.setVisible(true);
+        this.dispose();
     }//GEN-LAST:event_btnCadastrarActionPerformed
 
     private void btnVoltarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnVoltarActionPerformed

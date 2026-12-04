@@ -12,6 +12,7 @@ public class Funcionarios {
     private int id;
     private String nome;
     private String cargo;
+    private String username;
     
     // construtores
     
@@ -26,6 +27,10 @@ public class Funcionarios {
         return cargo;
     }
     
+    public String getUsername(){
+        return username;
+    }
+    
     public void setId(int id){
         this.id = id;
     }
@@ -36,6 +41,10 @@ public class Funcionarios {
     
     public void setCargo(String cargo){
         this.cargo = cargo;
+    }
+    
+    public void setUsername(String username){
+        this.username = username;
     }
     
     //TODO

@@ -6,6 +6,7 @@ package telas;
 
 import books.livrarianeves.classes.Editora;
 import books.livrarianeves.classes.EditoraDAO;
+import java.util.List;
 import javax.swing.JOptionPane;
 
 /**
@@ -14,9 +15,6 @@ import javax.swing.JOptionPane;
  */
 public class cadastroEditoraVIEW extends javax.swing.JFrame {
 
-    /**
-     * Creates new form CadastroEditora
-     */
     public cadastroEditoraVIEW() {
         initComponents();
     }
@@ -39,11 +37,10 @@ public class cadastroEditoraVIEW extends javax.swing.JFrame {
         txtTelefone = new javax.swing.JTextField();
         txtEmail = new javax.swing.JTextField();
         btnSalvar = new javax.swing.JButton();
-        btnCancelar = new javax.swing.JButton();
+        btnVoltar = new javax.swing.JButton();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
         setTitle("CADASTRO DE EDITORA");
-        setPreferredSize(new java.awt.Dimension(400, 500));
 
         jPanel1.setBackground(new java.awt.Color(246, 232, 234));
         jPanel1.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0), 10));
@@ -69,14 +66,14 @@ public class cadastroEditoraVIEW extends javax.swing.JFrame {
             }
         });
 
-        btnCancelar.setFont(new java.awt.Font("Liberation Sans", 1, 18)); // NOI18N
-        btnCancelar.setText("Cancelar");
-        btnCancelar.setMaximumSize(new java.awt.Dimension(114, 28));
-        btnCancelar.setMinimumSize(new java.awt.Dimension(114, 28));
-        btnCancelar.setPreferredSize(new java.awt.Dimension(114, 28));
-        btnCancelar.addActionListener(new java.awt.event.ActionListener() {
+        btnVoltar.setFont(new java.awt.Font("Liberation Sans", 1, 18)); // NOI18N
+        btnVoltar.setText("Voltar");
+        btnVoltar.setMaximumSize(new java.awt.Dimension(114, 28));
+        btnVoltar.setMinimumSize(new java.awt.Dimension(114, 28));
+        btnVoltar.setPreferredSize(new java.awt.Dimension(114, 28));
+        btnVoltar.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
-                btnCancelarActionPerformed(evt);
+                btnVoltarActionPerformed(evt);
             }
         });
 
@@ -106,7 +103,7 @@ public class cadastroEditoraVIEW extends javax.swing.JFrame {
                                     .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                                     .addComponent(txtEmail, javax.swing.GroupLayout.PREFERRED_SIZE, 200, javax.swing.GroupLayout.PREFERRED_SIZE)))
                             .addComponent(btnSalvar, javax.swing.GroupLayout.PREFERRED_SIZE, 132, javax.swing.GroupLayout.PREFERRED_SIZE)
-                            .addComponent(btnCancelar, javax.swing.GroupLayout.PREFERRED_SIZE, 132, javax.swing.GroupLayout.PREFERRED_SIZE))))
+                            .addComponent(btnVoltar, javax.swing.GroupLayout.PREFERRED_SIZE, 132, javax.swing.GroupLayout.PREFERRED_SIZE))))
                 .addContainerGap(43, Short.MAX_VALUE))
         );
         jPanel1Layout.setVerticalGroup(
@@ -129,7 +126,7 @@ public class cadastroEditoraVIEW extends javax.swing.JFrame {
                 .addGap(31, 31, 31)
                 .addComponent(btnSalvar, javax.swing.GroupLayout.PREFERRED_SIZE, 53, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addGap(28, 28, 28)
-                .addComponent(btnCancelar, javax.swing.GroupLayout.PREFERRED_SIZE, 53, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addComponent(btnVoltar, javax.swing.GroupLayout.PREFERRED_SIZE, 53, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addContainerGap(61, Short.MAX_VALUE))
         );
 
@@ -147,26 +144,37 @@ public class cadastroEditoraVIEW extends javax.swing.JFrame {
         pack();
     }// </editor-fold>//GEN-END:initComponents
 
-    private void btnCancelarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnCancelarActionPerformed
-        // TODO: implementar telinha de confirmação
-        this.dispose();
-    }//GEN-LAST:event_btnCancelarActionPerformed
+    private void btnVoltarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnVoltarActionPerformed
+        int escolha = JOptionPane.showConfirmDialog(null, "Tem certeza de que deseja voltar? Quaisquer dados não salvos serão perdidos.",
+                "Confirmação", JOptionPane.YES_NO_OPTION);
+        if (escolha == JOptionPane.YES_OPTION) {
+            editorasVIEW editoras = new editorasVIEW();
+            editoras.setVisible(true);
+            this.dispose();
+        } else {
+        }
+    }//GEN-LAST:event_btnVoltarActionPerformed
 
     private void btnSalvarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnSalvarActionPerformed
         String nome = txtNome.getText();
         String telefone = txtTelefone.getText();
         String email = txtEmail.getText();
-        
+
         Editora editora = new Editora();
         editora.setNome(nome);
         editora.setTelefone(telefone);
         editora.setEmail(email);
+
         EditoraDAO.Adicionar(editora);
-        
+
         JOptionPane.showMessageDialog(null, "Editora cadastrada com sucesso! Informações incluídas no sistema: \n"
                 + "\nNome: " + nome
                 + "\nTelefone: " + telefone
                 + "\nEmail: " + email);
+
+        txtNome.setText("");
+        txtTelefone.setText("");
+        txtEmail.setText("");
     }//GEN-LAST:event_btnSalvarActionPerformed
 
     /**
@@ -208,8 +216,8 @@ public class cadastroEditoraVIEW extends javax.swing.JFrame {
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
-    private javax.swing.JButton btnCancelar;
     private javax.swing.JButton btnSalvar;
+    private javax.swing.JButton btnVoltar;
     private javax.swing.JPanel jPanel1;
     private javax.swing.JLabel lblEmail;
     private javax.swing.JLabel lblNome;
