@@ -5,6 +5,8 @@
 package telas;
 
 import books.livrarianeves.classes.Editora;
+import books.livrarianeves.classes.EditoraDAO;
+import javax.swing.JOptionPane;
 
 /**
  *
@@ -151,10 +153,20 @@ public class cadastroEditoraVIEW extends javax.swing.JFrame {
     }//GEN-LAST:event_btnCancelarActionPerformed
 
     private void btnSalvarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnSalvarActionPerformed
+        String nome = txtNome.getText();
+        String telefone = txtTelefone.getText();
+        String email = txtEmail.getText();
+        
         Editora editora = new Editora();
-        editora.setNome(txtNome.getText());
-        editora.setTelefone(txtTelefone.getText());
-        editora.setEmail(txtEmail.getText());
+        editora.setNome(nome);
+        editora.setTelefone(telefone);
+        editora.setEmail(email);
+        EditoraDAO.Adicionar(editora);
+        
+        JOptionPane.showMessageDialog(null, "Editora cadastrada com sucesso! Informações incluídas no sistema: \n"
+                + "\nNome: " + nome
+                + "\nTelefone: " + telefone
+                + "\nEmail: " + email);
     }//GEN-LAST:event_btnSalvarActionPerformed
 
     /**
