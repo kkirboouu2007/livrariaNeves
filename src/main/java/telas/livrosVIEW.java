@@ -146,6 +146,7 @@ public class livrosVIEW extends javax.swing.JFrame {
             .addComponent(jPanel1, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
         );
 
+        getAccessibleContext().setAccessibleName("LISTAGEM DE LIVROS");
         getAccessibleContext().setAccessibleDescription("Quadro para gerenciamento dos cadastros de funcionários no sistema");
 
         pack();

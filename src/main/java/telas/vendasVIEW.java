@@ -145,6 +145,7 @@ public class vendasVIEW extends javax.swing.JFrame {
             .addComponent(jPanel1, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
         );
 
+        getAccessibleContext().setAccessibleName("REGISTRO DE VENDAS");
         getAccessibleContext().setAccessibleDescription("Quadro para gerenciamento dos cadastros de funcionários no sistema");
 
         pack();

@@ -2,9 +2,13 @@
 /home/gabriel/NetBeansProjects/livrariaNeves/src/main/java/telas/editorasVIEW.java
 /home/gabriel/NetBeansProjects/livrariaNeves/src/main/java/books/livrarianeves/classes/Clientes.java
 /home/gabriel/NetBeansProjects/livrariaNeves/src/main/java/books/livrarianeves/classes/Editora.java
+/home/gabriel/NetBeansProjects/livrariaNeves/src/main/java/books/livrarianeves/classes/FuncionariosDAO.java
 /home/gabriel/NetBeansProjects/livrariaNeves/src/main/java/telas/clientesVIEW.java
 /home/gabriel/NetBeansProjects/livrariaNeves/src/main/java/telas/livrosVIEW.java
+/home/gabriel/NetBeansProjects/livrariaNeves/src/main/java/telas/cadastroClientesVIEW.java
 /home/gabriel/NetBeansProjects/livrariaNeves/src/main/java/books/livrarianeves/classes/Funcionarios.java
+/home/gabriel/NetBeansProjects/livrariaNeves/src/main/java/books/livrarianeves/classes/ClientesDAO.java
+/home/gabriel/NetBeansProjects/livrariaNeves/src/main/java/telas/cadastroFuncionariosVIEW.java
 /home/gabriel/NetBeansProjects/livrariaNeves/src/main/java/telas/cadastroEditoraVIEW.java
 /home/gabriel/NetBeansProjects/livrariaNeves/src/main/java/books/livrarianeves/classes/Vendas.java
 /home/gabriel/NetBeansProjects/livrariaNeves/src/main/java/telas/vendasVIEW.java

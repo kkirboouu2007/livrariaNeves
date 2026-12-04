@@ -10,6 +10,7 @@
     <Property name="resizable" type="boolean" value="false"/>
   </Properties>
   <AccessibilityProperties>
+    <Property name="AccessibleContext.accessibleName" type="java.lang.String" value="REGISTRO DE VENDAS"/>
     <Property name="AccessibleContext.accessibleDescription" type="java.lang.String" value="Quadro para gerenciamento dos cadastros de funcion&#xe1;rios no sistema"/>
   </AccessibilityProperties>
   <SyntheticProperties>

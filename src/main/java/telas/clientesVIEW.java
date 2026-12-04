@@ -4,6 +4,11 @@
  */
 package telas;
 
+import books.livrarianeves.classes.Clientes;
+import books.livrarianeves.classes.ClientesDAO;
+import java.util.List;
+import javax.swing.table.DefaultTableModel;
+
 /**
  *
  * @author gabriel
@@ -48,22 +53,23 @@ public class clientesVIEW extends javax.swing.JFrame {
         lblTitulo.setText("Listagem de Clientes Cadastrados");
 
         tblFuncionarios.setFont(new java.awt.Font("Liberation Sans", 0, 13)); // NOI18N
-        tblFuncionarios.setModel(new javax.swing.table.DefaultTableModel(
-            new Object [][] {
+        String[] colunas = { "ID", "Nome", "Endereço", "Telefone", "E-mail" };
+        DefaultTableModel modelo = new DefaultTableModel(colunas, 0);
 
-            },
-            new String [] {
-                "ID", "Nome", "Endereco", "Telefone", "E-mail"
-            }
-        ) {
-            boolean[] canEdit = new boolean [] {
-                false, false, false, false, false
+        List<Clientes> clientes = ClientesDAO.Listar();
+
+        for(int i = 0; i < clientes.size(); i++) {
+            Clientes cliente = clientes.get(i);
+            String[] linha = {
+                String.valueOf(cliente.getId()),
+                cliente.getNome(),
+                cliente.getEndereco(),
+                cliente.getTelefone(),
+                cliente.getEmail()
             };
-
-            public boolean isCellEditable(int rowIndex, int columnIndex) {
-                return canEdit [columnIndex];
-            }
-        });
+            modelo.addRow(linha);
+        }
+        tblFuncionarios.setModel(modelo);
         jScrollPane1.setViewportView(tblFuncionarios);
 
         btnAtualizar.setBackground(new java.awt.Color(215, 198, 9));
@@ -145,13 +151,16 @@ public class clientesVIEW extends javax.swing.JFrame {
             .addComponent(jPanel1, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
         );
 
+        getAccessibleContext().setAccessibleName("LISTAGEM DE CLIENTES");
         getAccessibleContext().setAccessibleDescription("Quadro para gerenciamento dos cadastros de funcionários no sistema");
 
         pack();
     }// </editor-fold>//GEN-END:initComponents
 
     private void btnCadastrarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnCadastrarActionPerformed
-        // TODO add your handling code here:
+        cadastroClientesVIEW cliente = new cadastroClientesVIEW();
+        cliente.setVisible(true);
+        this.dispose();
     }//GEN-LAST:event_btnCadastrarActionPerformed
 
     private void btnVoltarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnVoltarActionPerformed
