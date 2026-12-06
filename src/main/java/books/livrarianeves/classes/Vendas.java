@@ -20,6 +20,7 @@ public class Vendas {
     private int id;
     private int compradorId;
     private int vendedorId;
+    private int livrosVendidos;
     private LocalDate dataCompra;
     private double valorTotal;
 
@@ -34,6 +35,10 @@ public class Vendas {
 
     public int getVendedorId() {
         return vendedorId;
+    }
+    
+    public int getLivrosVendidos() {
+        return livrosVendidos;
     }
 
     public LocalDate getDataCompra() {
@@ -56,6 +61,10 @@ public class Vendas {
         this.vendedorId = vendedorId;
     }
 
+    public void setLivrosVendidos(int livrosVendidos){
+        this.livrosVendidos = livrosVendidos;
+    }
+    
     public void setDataCompra(LocalDate dataCompra) {
         this.dataCompra = dataCompra;
     }
