@@ -31,7 +31,7 @@ public class FuncionariosDAO {
     public static List<Funcionarios> listar() {
         EntityManager em = JPAUtil.getEm();
         List<Funcionarios> funcionarios = null;
-        String querySelect = "Select f FROM Funcionarios f";
+        String querySelect = "SELECT f FROM Funcionarios f";
 
         try {
             Query consulta = em.createQuery(querySelect);
@@ -42,6 +42,20 @@ public class FuncionariosDAO {
         return funcionarios;
     }
     
+    public static List<Funcionarios> listarUsername() {
+        EntityManager em = JPAUtil.getEm();
+        List<Funcionarios> usernames = null;
+        String querySelect = "SELECT username FROM Funcionarios f";
+        
+        try {
+            Query consulta = em.createQuery(querySelect);
+            usernames = consulta.getResultList();
+        } finally {
+            JPAUtil.closeEm();
+        }
+        return usernames;
+    }
+
         public void excluir(int id) {
         EntityManager em = JPAUtil.getEm();
         try {

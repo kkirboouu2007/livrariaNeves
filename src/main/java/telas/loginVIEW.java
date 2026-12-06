@@ -4,6 +4,7 @@
  */
 package telas;
 
+import books.livrarianeves.classes.FuncionariosDAO;
 import javax.swing.ImageIcon;
 import javax.swing.JLabel;
 import javax.swing.JOptionPane;
@@ -144,7 +145,7 @@ public class loginVIEW extends javax.swing.JFrame {
         String nome = txtNome.getText();
         String senha = txtSenha.getText();
 
-        if (nome.equals("admin") && senha.equals("12345678")) {
+        if (FuncionariosDAO.listarUsername().contains(nome) && senha.equals("12345678")) {
             JOptionPane.showMessageDialog(null, "... Usuário Autenticado com sucesso!");
             dashboardVIEW dashboard = new dashboardVIEW();
             dashboard.setVisible(true);

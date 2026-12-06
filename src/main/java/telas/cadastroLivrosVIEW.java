@@ -237,7 +237,7 @@ public class cadastroLivrosVIEW extends javax.swing.JFrame {
         LivrosDAO lDAO = new LivrosDAO();
         lDAO.cadastrar(l);
 
-        JOptionPane.showMessageDialog(null, "Editora cadastrada com sucesso! Informações incluídas no sistema: \n"
+        JOptionPane.showMessageDialog(null, "Livro cadastrado com sucesso! Informações incluídas no sistema: \n"
                 + "\nEditora associada: " + editoraId
                 + "\nNome do Livro: " + nome
                 + "\nAutor(a) do Livro: " + autoria
