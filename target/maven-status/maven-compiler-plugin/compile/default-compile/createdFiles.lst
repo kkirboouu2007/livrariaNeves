@@ -1,5 +1,8 @@
 books/livrarianeves/classes/Vendas.class
 telas/dashboardVIEW$6.class
+telas/cadastroLivrosVIEW$1.class
+books/livrarianeves/classes/LivrosDAO.class
+books/livrarianeves/classes/VendasDAO.class
 books/livrarianeves/classes/Funcionarios.class
 telas/cadastroClientesVIEW$3.class
 telas/livrosVIEW$2.class
@@ -8,6 +11,7 @@ books/livrarianeves/classes/Livros.class
 telas/editorasVIEW$1.class
 telas/cadastroEditoraVIEW$1.class
 telas/clientesVIEW$2.class
+books/livrarianeves/classes/Editoras.class
 telas/vendasVIEW$3.class
 telas/funcionariosVIEW$1.class
 telas/loginVIEW$3.class
@@ -17,7 +21,6 @@ telas/cadastroEditoraVIEW.class
 telas/cadastroEditoraVIEW$2.class
 telas/cadastroFuncionariosVIEW$2.class
 telas/cadastroClientesVIEW$1.class
-telas/vendasVIEW$4.class
 telas/loginVIEW.class
 telas/vendasVIEW$1.class
 telas/livrosVIEW.class
@@ -26,11 +29,13 @@ telas/loginVIEW$2.class
 telas/livrosVIEW$3.class
 books/livrarianeves/classes/Clientes.class
 telas/editorasVIEW$2.class
+books/livrarianeves/classes/EditorasDAO.class
 books/livrarianeves/LivrariaNeves.class
 telas/loginVIEW$4.class
+telas/cadastroLivrosVIEW$3.class
 books/livrarianeves/classes/FuncionariosDAO.class
-telas/livrosVIEW$4.class
 telas/clientesVIEW$1.class
+telas/cadastroLivrosVIEW.class
 telas/funcionariosVIEW$3.class
 telas/loginVIEW$1.class
 telas/editorasVIEW.class
@@ -44,8 +49,7 @@ telas/dashboardVIEW$4.class
 telas/funcionariosVIEW.class
 telas/dashboardVIEW$1.class
 telas/cadastroClientesVIEW.class
-books/livrarianeves/classes/EditoraDAO.class
-books/livrarianeves/classes/Editora.class
+telas/cadastroLivrosVIEW$2.class
 telas/dashboardVIEW.class
 telas/clientesVIEW$3.class
 telas/clientesVIEW.class
@@ -53,4 +57,5 @@ telas/vendasVIEW$2.class
 telas/dashboardVIEW$2.class
 telas/livrosVIEW$1.class
 telas/funcionariosVIEW$2.class
+books/livrarianeves/persistencia/JPAUtil.class
 telas/dashboardVIEW$5.class

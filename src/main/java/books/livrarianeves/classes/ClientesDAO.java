@@ -1,6 +1,8 @@
 package books.livrarianeves.classes;
 
-import java.util.ArrayList;
+import books.livrarianeves.persistencia.JPAUtil;
+import jakarta.persistence.EntityManager;
+import jakarta.persistence.Query;
 import java.util.List;
 
 /**
@@ -9,13 +11,40 @@ import java.util.List;
  * @author gabriel
  */
 public class ClientesDAO {
-    private static final List<Clientes> listaClientes = new ArrayList<>();
     
-    public static List<Clientes> Listar(){
-        return listaClientes;
+    public void cadastrar(Clientes c){
+        String queryInsert = "INSERT INTO clientes(nome, endereco, telefone, "
+                + "email) VALUES (:nome, :endereco, :telefone, :email)";
+        
+        EntityManager em = JPAUtil.getEm();
+        try{
+            em.getTransaction().begin();
+            Query insercao = em.createQuery(queryInsert);
+            insercao.setParameter("nome", c.getNome());
+            insercao.setParameter("endereco", c.getEndereco());
+            insercao.setParameter("telefone", c.getTelefone());
+            insercao.setParameter("email", c.getEmail());
+            em.persist(insercao);
+            em.getTransaction().commit();
+        } catch(Exception e){
+            em.getTransaction().rollback();
+            throw e;
+        } finally{
+            JPAUtil.closeEm();
+        }
     }
     
-    public static void Adicionar(Clientes cliente) {
-        listaClientes.add(cliente);
+    public static List<Clientes> listar(){
+        EntityManager em = JPAUtil.getEm();
+        List<Clientes> clientes = null;
+        String querySelect = "Select c FROM Clientes c";
+        
+        try{
+            Query consulta = em.createQuery(querySelect);
+            clientes = consulta.getResultList();
+        } finally{
+            JPAUtil.closeEm();
+        }
+        return clientes;
     }
 }

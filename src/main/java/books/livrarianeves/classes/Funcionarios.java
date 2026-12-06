@@ -1,5 +1,10 @@
 package books.livrarianeves.classes;
 
+import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+
 /**
  * classe para o registro
  * de funcionarios
@@ -7,8 +12,13 @@ package books.livrarianeves.classes;
  * 
  * @author gabriel
  */
+
+@Entity
 public class Funcionarios {
+    
     // atributos
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
     private int id;
     private String nome;
     private String cargo;

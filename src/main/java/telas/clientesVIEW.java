@@ -56,7 +56,7 @@ public class clientesVIEW extends javax.swing.JFrame {
         String[] colunas = { "ID", "Nome", "Endereço", "Telefone", "E-mail" };
         DefaultTableModel modelo = new DefaultTableModel(colunas, 0);
 
-        List<Clientes> clientes = ClientesDAO.Listar();
+        List<Clientes> clientes = ClientesDAO.listar();
 
         for(int i = 0; i < clientes.size(); i++) {
             Clientes cliente = clientes.get(i);

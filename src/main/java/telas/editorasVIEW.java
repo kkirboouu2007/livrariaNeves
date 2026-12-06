@@ -1,7 +1,7 @@
 package telas;
 
-import books.livrarianeves.classes.Editora;
-import books.livrarianeves.classes.EditoraDAO;
+import books.livrarianeves.classes.Editoras;
+import books.livrarianeves.classes.EditorasDAO;
 import java.util.List;
 import javax.swing.table.DefaultTableModel;
 
@@ -49,10 +49,10 @@ public class editorasVIEW extends javax.swing.JFrame {
         String[] colunas = { "ID", "Nome", "Telefone", "E-mail" };
         DefaultTableModel modelo = new DefaultTableModel(colunas, 0);
 
-        List<Editora> editoras = EditoraDAO.Listar();
+        List<Editoras> editoras = EditorasDAO.listar();
 
         for(int i = 0; i < editoras.size(); i++) {
-            Editora editora = editoras.get(i);
+            books.livrarianeves.classes.Editoras editora = editoras.get(i);
             String[] linha = {
                 String.valueOf(editora.getId()),
                 editora.getNome(),

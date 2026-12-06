@@ -176,15 +176,16 @@ public class cadastroClientesVIEW extends javax.swing.JFrame {
         String telefone = txtTelefone.getText();
         String email = txtEmail.getText();
 
-        Clientes cliente = new Clientes();
-        cliente.setNome(nome);
-        cliente.setEndereco(endereco);
-        cliente.setTelefone(telefone);
-        cliente.setEmail(email);
+        Clientes c = new Clientes();
+        c.setNome(nome);
+        c.setEndereco(endereco);
+        c.setTelefone(telefone);
+        c.setEmail(email);
+        
+        ClientesDAO cDAO = new ClientesDAO();
+        cDAO.cadastrar(c);
 
-        ClientesDAO.Adicionar(cliente);
-
-        JOptionPane.showMessageDialog(null, "Editora cadastrada com sucesso! Informações incluídas no sistema: \n"
+        JOptionPane.showMessageDialog(null, "Cliente cadastrado com sucesso! Informações incluídas no sistema: \n"
                 + "\nNome: " + nome
                 + "\nEndereço: " + endereco
                 + "\nTelefone: " + telefone

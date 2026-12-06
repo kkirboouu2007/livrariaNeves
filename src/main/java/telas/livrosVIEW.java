@@ -4,6 +4,11 @@
  */
 package telas;
 
+import books.livrarianeves.classes.Livros;
+import books.livrarianeves.classes.LivrosDAO;
+import java.util.List;
+import javax.swing.table.DefaultTableModel;
+
 /**
  *
  * @author gabriel
@@ -29,7 +34,7 @@ public class livrosVIEW extends javax.swing.JFrame {
         jPanel1 = new javax.swing.JPanel();
         lblTitulo = new javax.swing.JLabel();
         jScrollPane1 = new javax.swing.JScrollPane();
-        tblFuncionarios = new javax.swing.JTable();
+        tblLivros = new javax.swing.JTable();
         btnAtualizar = new javax.swing.JButton();
         btnCadastrar = new javax.swing.JButton();
         btnExcluir = new javax.swing.JButton();
@@ -48,24 +53,28 @@ public class livrosVIEW extends javax.swing.JFrame {
         lblTitulo.setFont(new java.awt.Font("Liberation Sans", 1, 24)); // NOI18N
         lblTitulo.setText("Listagem de Livros Registrados");
 
-        tblFuncionarios.setFont(new java.awt.Font("Liberation Sans", 0, 13)); // NOI18N
-        tblFuncionarios.setModel(new javax.swing.table.DefaultTableModel(
-            new Object [][] {
+        tblLivros.setFont(new java.awt.Font("Liberation Sans", 0, 13)); // NOI18N
+        String[] columns = { "ID", "Editora (ID)", "Nome", "Autoria", "Gênero", "Preço", "ISBN", "Estoque" };
+        DefaultTableModel modelo = new DefaultTableModel(columns, 0);
 
-            },
-            new String [] {
-                "ID", "Editora (ID)", "Nome", "Autoria", "Genero", "Preco", "ISBN", "Estoque"
-            }
-        ) {
-            boolean[] canEdit = new boolean [] {
-                false, false, false, false, false, false, false, false
+        List<Livros> livros = LivrosDAO.listar();
+
+        for(int i = 0; i < livros.size(); i++) {
+            Livros livro = livros.get(i);
+            String[] linha = {
+                String.valueOf(livro.getId()),
+                String.valueOf(livro.getEditoraId()),
+                livro.getNome(),
+                livro.getAutoria(),
+                livro.getGenero(),
+                String.valueOf(livro.getPreco()),
+                livro.getIsbn(),
+                String.valueOf(livro.getEstoque())
             };
-
-            public boolean isCellEditable(int rowIndex, int columnIndex) {
-                return canEdit [columnIndex];
-            }
-        });
-        jScrollPane1.setViewportView(tblFuncionarios);
+            modelo.addRow(linha);
+        }
+        tblLivros.setModel(modelo);
+        jScrollPane1.setViewportView(tblLivros);
 
         btnAtualizar.setBackground(new java.awt.Color(215, 198, 9));
         btnAtualizar.setFont(new java.awt.Font("Liberation Sans", 1, 18)); // NOI18N
@@ -206,6 +215,6 @@ public class livrosVIEW extends javax.swing.JFrame {
     private javax.swing.JPanel jPanel1;
     private javax.swing.JScrollPane jScrollPane1;
     private javax.swing.JLabel lblTitulo;
-    private javax.swing.JTable tblFuncionarios;
+    private javax.swing.JTable tblLivros;
     // End of variables declaration//GEN-END:variables
 }

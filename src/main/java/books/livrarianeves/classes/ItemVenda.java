@@ -1,5 +1,7 @@
 package books.livrarianeves.classes;
 
+import jakarta.persistence.Entity;
+
 /**
  * Classe para repasse
  * de informações referentes
@@ -8,6 +10,8 @@ package books.livrarianeves.classes;
  * 
  * @author gabriel
  */
+
+@Entity
 public class ItemVenda {
     private int livroId;
     private int quantidade;

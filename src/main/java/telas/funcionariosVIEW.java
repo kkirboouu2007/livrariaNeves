@@ -56,7 +56,7 @@ public class funcionariosVIEW extends javax.swing.JFrame {
         String[] colunas = { "ID", "Nome", "Telefone", "E-mail" };
         DefaultTableModel modelo = new DefaultTableModel(colunas, 0);
 
-        List<Funcionarios> funcionarios = FuncionariosDAO.Listar();
+        List<Funcionarios> funcionarios = FuncionariosDAO.listar();
 
         for(int i = 0; i < funcionarios.size(); i++) {
             Funcionarios funcionario = funcionarios.get(i);

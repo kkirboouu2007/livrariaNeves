@@ -163,12 +163,13 @@ public class cadastroFuncionariosVIEW extends javax.swing.JFrame {
         String cargo = cbxCargo.getSelectedItem().toString();
         String username = txtUsername.getText();
 
-        Funcionarios funcionario = new Funcionarios();
-        funcionario.setNome(nome);
-        funcionario.setCargo(cargo);
-        funcionario.setUsername(username);
+        Funcionarios f = new Funcionarios();
+        f.setNome(nome);
+        f.setCargo(cargo);
+        f.setUsername(username);
 
-        FuncionariosDAO.Adicionar(funcionario);
+        FuncionariosDAO fDAO = new FuncionariosDAO();
+        fDAO.cadastrar(f);
 
         JOptionPane.showMessageDialog(null, "Funcionário cadastrado com sucesso! Informações incluídas no sistema: \n"
                 + "\nNome: " + nome

@@ -1,5 +1,10 @@
 package books.livrarianeves.classes;
 
+import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+
 /**
  * classe para registro
  * de informações pertinentes
@@ -7,15 +12,22 @@ package books.livrarianeves.classes;
  * 
  * @author gabriel
  */
-public class Editora {
+
+@Entity
+public class Editoras {
+    
     // atributos
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
     private int id;
+    
+    
     private String nome;
     private String telefone;
     private String email;
     
     // construtores
-    public Editora(){}
+    public Editoras(){}
     
     public int getId(){
         return id;

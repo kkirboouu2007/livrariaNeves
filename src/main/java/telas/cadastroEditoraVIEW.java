@@ -4,8 +4,8 @@
  */
 package telas;
 
-import books.livrarianeves.classes.Editora;
-import books.livrarianeves.classes.EditoraDAO;
+import books.livrarianeves.classes.Editoras;
+import books.livrarianeves.classes.EditorasDAO;
 import java.util.List;
 import javax.swing.JOptionPane;
 
@@ -160,12 +160,13 @@ public class cadastroEditoraVIEW extends javax.swing.JFrame {
         String telefone = txtTelefone.getText();
         String email = txtEmail.getText();
 
-        Editora editora = new Editora();
-        editora.setNome(nome);
-        editora.setTelefone(telefone);
-        editora.setEmail(email);
+        Editoras e = new Editoras();
+        e.setNome(nome);
+        e.setTelefone(telefone);
+        e.setEmail(email);
 
-        EditoraDAO.Adicionar(editora);
+        EditorasDAO eDAO = new EditorasDAO();
+        eDAO.cadastrar(e);
 
         JOptionPane.showMessageDialog(null, "Editora cadastrada com sucesso! Informações incluídas no sistema: \n"
                 + "\nNome: " + nome

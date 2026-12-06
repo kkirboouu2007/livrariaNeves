@@ -4,6 +4,12 @@
  */
 package telas;
 
+import books.livrarianeves.classes.Vendas;
+import books.livrarianeves.classes.VendasDAO;
+import java.time.LocalDate;
+import java.util.List;
+import javax.swing.table.DefaultTableModel;
+
 /**
  *
  * @author gabriel
@@ -48,22 +54,24 @@ public class vendasVIEW extends javax.swing.JFrame {
         lblTitulo.setText("Registro de Vendas");
 
         tblFuncionarios.setFont(new java.awt.Font("Liberation Sans", 0, 13)); // NOI18N
-        tblFuncionarios.setModel(new javax.swing.table.DefaultTableModel(
-            new Object [][] {
+        String[] colunas = { "ID", "Comprador (ID)", "Vendedor (ID)", "Data da Venda", "Valor Total" };
+        DefaultTableModel modelo = new DefaultTableModel(colunas, 0);
 
-            },
-            new String [] {
-                "ID", "Comprador (ID)", "Vendedor (ID)", "Data", "ValorTotal"
-            }
-        ) {
-            boolean[] canEdit = new boolean [] {
-                false, false, false, false, false
+        List<Vendas> vendas = VendasDAO.listar();
+
+        for(int i = 0; i < vendas.size(); i++) {
+            Vendas venda = vendas.get(i);
+            String[] linha = {
+                String.valueOf(venda.getId()),
+                String.valueOf(venda.getCompradorId()),
+                String.valueOf(venda.getVendedorId()),
+                venda.getData().toString(),
+                String.valueOf(venda.getValorTotal())
             };
-
-            public boolean isCellEditable(int rowIndex, int columnIndex) {
-                return canEdit [columnIndex];
-            }
-        });
+            modelo.addRow(linha);
+        }
+        tblFuncionarios.setModel(modelo
+        );
         jScrollPane1.setViewportView(tblFuncionarios);
 
         btnAtualizar.setBackground(new java.awt.Color(215, 198, 9));
