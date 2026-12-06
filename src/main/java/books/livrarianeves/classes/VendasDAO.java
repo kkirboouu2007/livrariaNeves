@@ -11,20 +11,11 @@ import java.util.List;
  */
 public class VendasDAO {
     
-    public void cadastrar(Vendas v){
-        String queryInsert = "INSERT INTO vendas(compradorId, vendedorId, "
-                + "data, valorTotal) VALUES (:compradorId, :vendedorId, "
-                + ":data, :valorTotal)";
-        
+    public void cadastrar(Vendas v){        
         EntityManager em = JPAUtil.getEm();
         try{
             em.getTransaction().begin();
-            Query insercao = em.createQuery(queryInsert);
-            insercao.setParameter("compradorId", v.getCompradorId());
-            insercao.setParameter("vendedorId", v.getVendedorId());
-            insercao.setParameter("data", v.getData());
-            insercao.setParameter("valorTotal", v.getValorTotal());
-            em.persist(insercao);
+            em.persist(v);
             em.getTransaction().commit();
         } catch(Exception e){
             em.getTransaction().rollback();

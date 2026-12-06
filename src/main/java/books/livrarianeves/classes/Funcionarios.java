@@ -56,15 +56,4 @@ public class Funcionarios {
     public void setUsername(String username){
         this.username = username;
     }
-    
-    //TODO
-    public void cadastrarCliente(Clientes cliente){
-        cliente.getNome();
-        cliente.getTelefone();
-        cliente.getEmail();
-    }
-    
-    public void registrarVenda(Vendas venda){
-        //...
-    }
 }

@@ -1,6 +1,9 @@
 package books.livrarianeves.classes;
 
 import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
 
 /**
  * Classe para repasse
@@ -13,12 +16,20 @@ import jakarta.persistence.Entity;
 
 @Entity
 public class ItemVenda {
+    
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private int id;
     private int livroId;
     private int quantidade;
     private double precoUnitario;
     
     //construtores
     public ItemVenda(){}
+    
+    public int getId(){
+        return id;
+    }
     
     public int getIdLivro(){
         return livroId;
@@ -30,6 +41,10 @@ public class ItemVenda {
     
     public double getPrecoUnitario(){
         return precoUnitario;
+    }
+    
+    public void setId(int id){
+        this.id = id;
     }
     
     public void setIdLivro(int livroId){

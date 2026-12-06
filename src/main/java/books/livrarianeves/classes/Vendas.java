@@ -20,7 +20,7 @@ public class Vendas {
     private int id;
     private int compradorId;
     private int vendedorId;
-    private LocalDate data;
+    private LocalDate dataCompra;
     private double valorTotal;
 
     // construtores
@@ -36,8 +36,8 @@ public class Vendas {
         return vendedorId;
     }
 
-    public LocalDate getData() {
-        return data;
+    public LocalDate getDataCompra() {
+        return dataCompra;
     }
 
     public double getValorTotal() {
@@ -56,8 +56,8 @@ public class Vendas {
         this.vendedorId = vendedorId;
     }
 
-    public void setData(LocalDate data) {
-        this.data = data;
+    public void setDataCompra(LocalDate dataCompra) {
+        this.dataCompra = dataCompra;
     }
 
     public void setValorTotal(double valorTotal) {

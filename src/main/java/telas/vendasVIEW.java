@@ -6,7 +6,6 @@ package telas;
 
 import books.livrarianeves.classes.Vendas;
 import books.livrarianeves.classes.VendasDAO;
-import java.time.LocalDate;
 import java.util.List;
 import javax.swing.table.DefaultTableModel;
 
@@ -42,7 +41,7 @@ public class vendasVIEW extends javax.swing.JFrame {
         btnVoltar = new javax.swing.JButton();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
-        setTitle("QUADRO DE FUNCIONÁRIOS");
+        setTitle("REGISTRO DE VENDAS");
         setPreferredSize(new java.awt.Dimension(800, 600));
         setResizable(false);
 
@@ -65,7 +64,7 @@ public class vendasVIEW extends javax.swing.JFrame {
                 String.valueOf(venda.getId()),
                 String.valueOf(venda.getCompradorId()),
                 String.valueOf(venda.getVendedorId()),
-                venda.getData().toString(),
+                venda.getDataCompra().toString(),
                 String.valueOf(venda.getValorTotal())
             };
             modelo.addRow(linha);

@@ -9,8 +9,8 @@
         <properties>
             <property name="jakarta.persistence.jdbc.driver" value="org.mariadb.jdbc.Driver" />
             <property name="jakarta.persistence.jdbc.url" value="jdbc:mariadb://localhost:3306/livrariaNeves"/>
-            <property name="jakarta.persistence.jdbc.user" value="root" />
-            <property name="jakarta.persistence.jdbc.password" value="" />
+            <property name="jakarta.persistence.jdbc.user" value="gabriel" />
+            <property name="jakarta.persistence.jdbc.password" value="WmaH6FBb8SECBHCC" />
             <property name="hibernate.dialect" value="org.hibernate.dialect.MySQL8Dialect" />
         </properties>
     </persistence-unit>

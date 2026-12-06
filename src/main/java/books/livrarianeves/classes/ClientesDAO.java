@@ -13,18 +13,10 @@ import java.util.List;
 public class ClientesDAO {
     
     public void cadastrar(Clientes c){
-        String queryInsert = "INSERT INTO clientes(nome, endereco, telefone, "
-                + "email) VALUES (:nome, :endereco, :telefone, :email)";
-        
         EntityManager em = JPAUtil.getEm();
         try{
             em.getTransaction().begin();
-            Query insercao = em.createQuery(queryInsert);
-            insercao.setParameter("nome", c.getNome());
-            insercao.setParameter("endereco", c.getEndereco());
-            insercao.setParameter("telefone", c.getTelefone());
-            insercao.setParameter("email", c.getEmail());
-            em.persist(insercao);
+            em.persist(c);
             em.getTransaction().commit();
         } catch(Exception e){
             em.getTransaction().rollback();
