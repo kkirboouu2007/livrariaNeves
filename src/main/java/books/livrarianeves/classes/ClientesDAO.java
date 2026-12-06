@@ -39,4 +39,16 @@ public class ClientesDAO {
         }
         return clientes;
     }
+    
+        public void excluir(int id) {
+        EntityManager em = JPAUtil.getEm();
+        try {
+            Clientes cliente = em.find(Clientes.class, id);
+            em.getTransaction().begin();
+            em.remove(cliente);
+            em.getTransaction().commit();
+        } finally {
+            JPAUtil.closeEm();
+        }
+    }
 }

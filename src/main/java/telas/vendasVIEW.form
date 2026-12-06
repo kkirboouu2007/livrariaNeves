@@ -10,7 +10,6 @@
     <Property name="resizable" type="boolean" value="false"/>
   </Properties>
   <AccessibilityProperties>
-    <Property name="AccessibleContext.accessibleName" type="java.lang.String" value="REGISTRO DE VENDAS"/>
     <Property name="AccessibleContext.accessibleDescription" type="java.lang.String" value="Quadro para gerenciamento dos cadastros de funcion&#xe1;rios no sistema"/>
   </AccessibilityProperties>
   <SyntheticProperties>
@@ -118,7 +117,7 @@
 
           <Layout class="org.netbeans.modules.form.compat2.layouts.support.JScrollPaneSupportLayout"/>
           <SubComponents>
-            <Component class="javax.swing.JTable" name="tblFuncionarios">
+            <Component class="javax.swing.JTable" name="tblVendas">
               <Properties>
                 <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor" postCode="String[] colunas = { &quot;ID&quot;, &quot;Comprador (ID)&quot;, &quot;Vendedor (ID)&quot;, &quot;Data da Venda&quot;, &quot;Valor Total&quot; };&#xa;DefaultTableModel modelo = new DefaultTableModel(colunas, 0);&#xa;&#xa;List&lt;Vendas&gt; vendas = VendasDAO.listar();&#xa;&#xa;for(int i = 0; i &lt; vendas.size(); i++) {&#xa;    Vendas venda = vendas.get(i);&#xa;    String[] linha = {&#xa;        String.valueOf(venda.getId()),&#xa;        String.valueOf(venda.getCompradorId()),&#xa;        String.valueOf(venda.getVendedorId()),&#xa;        venda.getDataCompra().toString(),&#xa;        String.valueOf(venda.getValorTotal())&#xa;    };&#xa;    modelo.addRow(linha);&#xa;}">
                   <Font name="Liberation Sans" size="13" style="0"/>
@@ -174,6 +173,9 @@
             </Property>
             <Property name="text" type="java.lang.String" value="Excluir"/>
           </Properties>
+          <Events>
+            <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="btnExcluirActionPerformed"/>
+          </Events>
         </Component>
         <Component class="javax.swing.JButton" name="btnVoltar">
           <Properties>

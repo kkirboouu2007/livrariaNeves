@@ -80,7 +80,7 @@ public class cadastroLivrosVIEW extends javax.swing.JFrame {
         fmtTxtEditoraId.setFormatterFactory(new javax.swing.text.DefaultFormatterFactory(new javax.swing.text.NumberFormatter(new java.text.DecimalFormat("#0"))));
         fmtTxtEditoraId.setFont(new java.awt.Font("Fira Mono", 0, 14)); // NOI18N
 
-        fmtTxtPreco.setFormatterFactory(new javax.swing.text.DefaultFormatterFactory(new javax.swing.text.NumberFormatter()));
+        fmtTxtPreco.setFormatterFactory(new javax.swing.text.DefaultFormatterFactory(new javax.swing.text.NumberFormatter(new java.text.DecimalFormat("#,##0.00"))));
         fmtTxtPreco.setFont(new java.awt.Font("Fira Mono", 0, 14)); // NOI18N
 
         fmtTxtEstoque.setFormatterFactory(new javax.swing.text.DefaultFormatterFactory(new javax.swing.text.NumberFormatter(java.text.NumberFormat.getIntegerInstance())));
@@ -240,7 +240,7 @@ public class cadastroLivrosVIEW extends javax.swing.JFrame {
                 + "\nNome do Livro: " + nome
                 + "\nAutor(a) do Livro: " + autoria
                 + "\nGênero(s): " + genero
-                + "\nPreço: " + preco
+                + "\nPreço: R$" + preco
                 + "\nISBN: " + isbn
                 + "\nEstoque: " + estoque
                         );

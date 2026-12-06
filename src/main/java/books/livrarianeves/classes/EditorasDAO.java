@@ -39,4 +39,16 @@ public class EditorasDAO {
         }
         return editoras;
     }
+    
+        public void excluir(int id) {
+        EntityManager em = JPAUtil.getEm();
+        try {
+            Editoras editora = em.find(Editoras.class, id);
+            em.getTransaction().begin();
+            em.remove(editora);
+            em.getTransaction().commit();
+        } finally {
+            JPAUtil.closeEm();
+        }
+    }
 }

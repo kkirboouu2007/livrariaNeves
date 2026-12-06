@@ -41,4 +41,16 @@ public class FuncionariosDAO {
         }
         return funcionarios;
     }
+    
+        public void excluir(int id) {
+        EntityManager em = JPAUtil.getEm();
+        try {
+            Funcionarios funcionario = em.find(Funcionarios.class, id);
+            em.getTransaction().begin();
+            em.remove(funcionario);
+            em.getTransaction().commit();
+        } finally {
+            JPAUtil.closeEm();
+        }
+    }
 }

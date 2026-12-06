@@ -7,6 +7,7 @@ package telas;
 import books.livrarianeves.classes.Livros;
 import books.livrarianeves.classes.LivrosDAO;
 import java.util.List;
+import javax.swing.JOptionPane;
 import javax.swing.table.DefaultTableModel;
 
 /**
@@ -80,6 +81,11 @@ public class livrosVIEW extends javax.swing.JFrame {
         btnAtualizar.setFont(new java.awt.Font("Liberation Sans", 1, 18)); // NOI18N
         btnAtualizar.setForeground(new java.awt.Color(255, 255, 255));
         btnAtualizar.setText("Atualizar");
+        btnAtualizar.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btnAtualizarActionPerformed(evt);
+            }
+        });
 
         btnCadastrar.setBackground(new java.awt.Color(15, 182, 106));
         btnCadastrar.setFont(new java.awt.Font("Liberation Sans", 1, 18)); // NOI18N
@@ -95,6 +101,11 @@ public class livrosVIEW extends javax.swing.JFrame {
         btnExcluir.setFont(new java.awt.Font("Liberation Sans", 1, 18)); // NOI18N
         btnExcluir.setForeground(new java.awt.Color(255, 255, 255));
         btnExcluir.setText("Excluir");
+        btnExcluir.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btnExcluirActionPerformed(evt);
+            }
+        });
 
         btnVoltar.setBackground(new java.awt.Color(128, 113, 130));
         btnVoltar.setFont(new java.awt.Font("Liberation Sans", 1, 18)); // NOI18N
@@ -162,7 +173,9 @@ public class livrosVIEW extends javax.swing.JFrame {
     }// </editor-fold>//GEN-END:initComponents
 
     private void btnCadastrarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnCadastrarActionPerformed
-        // TODO add your handling code here:
+        cadastroLivrosVIEW cadastro = new cadastroLivrosVIEW();
+        cadastro.setVisible(true);
+        this.dispose();
     }//GEN-LAST:event_btnCadastrarActionPerformed
 
     private void btnVoltarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnVoltarActionPerformed
@@ -170,6 +183,37 @@ public class livrosVIEW extends javax.swing.JFrame {
         dashboard.setVisible(true);
         this.dispose();
     }//GEN-LAST:event_btnVoltarActionPerformed
+
+    private void btnExcluirActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnExcluirActionPerformed
+        try {
+            if (tblLivros.getSelectedRow() >= 0) {
+                int escolha = JOptionPane.showConfirmDialog(null, "Tem certeza de que deseja excluir este registro? Dados excluídos não poderão ser recuperados, "
+                        + "portanto, certifique-se de ter selecionado corretamente a linha a ser apagada e sua necessidade.",
+                        "Confirmação", JOptionPane.YES_NO_OPTION);
+                if (escolha == JOptionPane.YES_OPTION) {
+                    String id = (String) tblLivros.getValueAt(tblLivros.getSelectedRow(), 0);
+                    LivrosDAO lDAO = new LivrosDAO();
+                    lDAO.excluir(Integer.parseInt(id));
+                    JOptionPane.showMessageDialog(null, "Livro com ID " + id + " excluída com sucesso do sistema. Por favor, feche a listagem e abra novamente para atualizar os dados exibidos." ,
+                            "Sucesso", JOptionPane.INFORMATION_MESSAGE);
+                } else {
+                    JOptionPane.showMessageDialog(null, "Nenhum dado no banco de dados foi excluído.", "Operação cancelada", JOptionPane.INFORMATION_MESSAGE);
+                }
+            } else {
+                JOptionPane.showMessageDialog(null, "Selecione uma linha na tabela a ser excluída.", "Nenhuma linha selecionada (Sem itens para exclusão)", JOptionPane.ERROR_MESSAGE);
+            }
+        } catch (Exception ex) {
+            JOptionPane.showMessageDialog(this, "Ocorreu uma falha:\n" + ex.getMessage(), "Erro", JOptionPane.WARNING_MESSAGE);
+        }
+    }//GEN-LAST:event_btnExcluirActionPerformed
+
+    private void btnAtualizarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnAtualizarActionPerformed
+/*        try {
+            if (tblLivros.getSelectedRow() >= 0){
+                
+            }
+       } */
+    }//GEN-LAST:event_btnAtualizarActionPerformed
 
     /**
      * @param args the command line arguments

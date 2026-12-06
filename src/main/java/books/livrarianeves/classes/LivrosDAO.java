@@ -39,4 +39,39 @@ public class LivrosDAO {
         }
         return livros;
     }
+
+    public Livros pesquisar(int id) {
+        EntityManager em = JPAUtil.getEm();
+        try {
+            return em.find(Livros.class, id);
+        } finally {
+            JPAUtil.closeEm();
+        }
+    }
+
+    public void atualizar(Livros l) {
+        EntityManager em = JPAUtil.getEm();
+        try {
+            em.getTransaction().begin();
+            em.merge(l);
+            em.getTransaction().commit();
+        } catch(Exception e){
+            em.getTransaction().rollback();
+            throw e;
+        } finally {
+            JPAUtil.closeEm();
+        }
+    }
+
+    public void excluir(int id) {
+        EntityManager em = JPAUtil.getEm();
+        try {
+            Livros livro = em.find(Livros.class, id);
+            em.getTransaction().begin();
+            em.remove(livro);
+            em.getTransaction().commit();
+        } finally {
+            JPAUtil.closeEm();
+        }
+    }
 }

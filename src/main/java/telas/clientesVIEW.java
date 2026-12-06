@@ -6,7 +6,9 @@ package telas;
 
 import books.livrarianeves.classes.Clientes;
 import books.livrarianeves.classes.ClientesDAO;
+import books.livrarianeves.classes.LivrosDAO;
 import java.util.List;
+import javax.swing.JOptionPane;
 import javax.swing.table.DefaultTableModel;
 
 /**
@@ -34,7 +36,7 @@ public class clientesVIEW extends javax.swing.JFrame {
         jPanel1 = new javax.swing.JPanel();
         lblTitulo = new javax.swing.JLabel();
         jScrollPane1 = new javax.swing.JScrollPane();
-        tblFuncionarios = new javax.swing.JTable();
+        tblClientes = new javax.swing.JTable();
         btnAtualizar = new javax.swing.JButton();
         btnCadastrar = new javax.swing.JButton();
         btnExcluir = new javax.swing.JButton();
@@ -52,7 +54,7 @@ public class clientesVIEW extends javax.swing.JFrame {
         lblTitulo.setFont(new java.awt.Font("Liberation Sans", 1, 24)); // NOI18N
         lblTitulo.setText("Listagem de Clientes Cadastrados");
 
-        tblFuncionarios.setFont(new java.awt.Font("Liberation Sans", 0, 13)); // NOI18N
+        tblClientes.setFont(new java.awt.Font("Liberation Sans", 0, 13)); // NOI18N
         String[] colunas = { "ID", "Nome", "Endereço", "Telefone", "E-mail" };
         DefaultTableModel modelo = new DefaultTableModel(colunas, 0);
 
@@ -69,8 +71,8 @@ public class clientesVIEW extends javax.swing.JFrame {
             };
             modelo.addRow(linha);
         }
-        tblFuncionarios.setModel(modelo);
-        jScrollPane1.setViewportView(tblFuncionarios);
+        tblClientes.setModel(modelo);
+        jScrollPane1.setViewportView(tblClientes);
 
         btnAtualizar.setBackground(new java.awt.Color(215, 198, 9));
         btnAtualizar.setFont(new java.awt.Font("Liberation Sans", 1, 18)); // NOI18N
@@ -91,6 +93,11 @@ public class clientesVIEW extends javax.swing.JFrame {
         btnExcluir.setFont(new java.awt.Font("Liberation Sans", 1, 18)); // NOI18N
         btnExcluir.setForeground(new java.awt.Color(255, 255, 255));
         btnExcluir.setText("Excluir");
+        btnExcluir.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btnExcluirActionPerformed(evt);
+            }
+        });
 
         btnVoltar.setBackground(new java.awt.Color(128, 113, 130));
         btnVoltar.setFont(new java.awt.Font("Liberation Sans", 1, 18)); // NOI18N
@@ -169,6 +176,29 @@ public class clientesVIEW extends javax.swing.JFrame {
         this.dispose();
     }//GEN-LAST:event_btnVoltarActionPerformed
 
+    private void btnExcluirActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnExcluirActionPerformed
+        try {
+            if (tblClientes.getSelectedRow() >= 0) {
+                int escolha = JOptionPane.showConfirmDialog(null, "Tem certeza de que deseja excluir este registro? Dados excluídos não poderão ser recuperados, "
+                        + "portanto, certifique-se de ter selecionado corretamente a linha a ser apagada e sua necessidade.",
+                        "Confirmação", JOptionPane.YES_NO_OPTION);
+                if (escolha == JOptionPane.YES_OPTION) {
+                    String id = (String) tblClientes.getValueAt(tblClientes.getSelectedRow(), 0);
+                    LivrosDAO lDAO = new LivrosDAO();
+                    lDAO.excluir(Integer.parseInt(id));
+                    JOptionPane.showMessageDialog(null, "Cliente com ID " + id + " excluído com sucesso do sistema. Por favor, feche a listagem e abra novamente para atualizar os dados exibidos.",
+                            "Sucesso", JOptionPane.INFORMATION_MESSAGE);
+                } else {
+                    JOptionPane.showMessageDialog(null, "Nenhum dado no banco de dados foi excluído.", "Operação cancelada", JOptionPane.INFORMATION_MESSAGE);
+                }
+            } else {
+                JOptionPane.showMessageDialog(null, "Selecione uma linha na tabela a ser excluída.", "Nenhuma linha selecionada (Sem itens para exclusão)", JOptionPane.ERROR_MESSAGE);
+            }
+        } catch (Exception ex) {
+            JOptionPane.showMessageDialog(this, "Ocorreu uma falha:\n" + ex.getMessage(), "Erro", JOptionPane.WARNING_MESSAGE);
+        }
+    }//GEN-LAST:event_btnExcluirActionPerformed
+
     /**
      * @param args the command line arguments
      */
@@ -213,6 +243,6 @@ public class clientesVIEW extends javax.swing.JFrame {
     private javax.swing.JPanel jPanel1;
     private javax.swing.JScrollPane jScrollPane1;
     private javax.swing.JLabel lblTitulo;
-    private javax.swing.JTable tblFuncionarios;
+    private javax.swing.JTable tblClientes;
     // End of variables declaration//GEN-END:variables
 }

@@ -39,4 +39,16 @@ public class VendasDAO {
         }
         return vendas;
     }
+    
+        public void excluir(int id) {
+        EntityManager em = JPAUtil.getEm();
+        try {
+            Vendas venda = em.find(Vendas.class, id);
+            em.getTransaction().begin();
+            em.remove(venda);
+            em.getTransaction().commit();
+        } finally {
+            JPAUtil.closeEm();
+        }
+    }
 }

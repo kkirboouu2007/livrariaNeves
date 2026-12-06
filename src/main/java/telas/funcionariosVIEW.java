@@ -6,7 +6,9 @@ package telas;
 
 import books.livrarianeves.classes.Funcionarios;
 import books.livrarianeves.classes.FuncionariosDAO;
+import books.livrarianeves.classes.LivrosDAO;
 import java.util.List;
+import javax.swing.JOptionPane;
 import javax.swing.table.DefaultTableModel;
 
 /**
@@ -90,6 +92,11 @@ public class funcionariosVIEW extends javax.swing.JFrame {
         btnExcluir.setFont(new java.awt.Font("Liberation Sans", 1, 18)); // NOI18N
         btnExcluir.setForeground(new java.awt.Color(255, 255, 255));
         btnExcluir.setText("Excluir");
+        btnExcluir.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btnExcluirActionPerformed(evt);
+            }
+        });
 
         btnVoltar.setBackground(new java.awt.Color(128, 113, 130));
         btnVoltar.setFont(new java.awt.Font("Liberation Sans", 1, 18)); // NOI18N
@@ -166,6 +173,29 @@ public class funcionariosVIEW extends javax.swing.JFrame {
         dashboard.setVisible(true);
         this.dispose();
     }//GEN-LAST:event_btnVoltarActionPerformed
+
+    private void btnExcluirActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnExcluirActionPerformed
+        try {
+            if (tblFuncionarios.getSelectedRow() >= 0) {
+                int escolha = JOptionPane.showConfirmDialog(null, "Tem certeza de que deseja excluir este registro? Dados excluídos não poderão ser recuperados, "
+                        + "portanto, certifique-se de ter selecionado corretamente a linha a ser apagada e sua necessidade.",
+                        "Confirmação", JOptionPane.YES_NO_OPTION);
+                if (escolha == JOptionPane.YES_OPTION) {
+                    String id = (String) tblFuncionarios.getValueAt(tblFuncionarios.getSelectedRow(), 0);
+                    LivrosDAO lDAO = new LivrosDAO();
+                    lDAO.excluir(Integer.parseInt(id));
+                    JOptionPane.showMessageDialog(null, "Funcionário(a) com ID " + id + " excluído(a) com sucesso do sistema. Por favor, feche a listagem e abra novamente para atualizar os dados exibidos.",
+                            "Sucesso", JOptionPane.INFORMATION_MESSAGE);
+                } else {
+                    JOptionPane.showMessageDialog(null, "Nenhum dado no banco de dados foi excluído.", "Operação cancelada", JOptionPane.INFORMATION_MESSAGE);
+                }
+            } else {
+                JOptionPane.showMessageDialog(null, "Selecione uma linha na tabela a ser excluída.", "Nenhuma linha selecionada (Sem itens para exclusão)", JOptionPane.ERROR_MESSAGE);
+            }
+        } catch (Exception ex) {
+            JOptionPane.showMessageDialog(this, "Ocorreu uma falha:\n" + ex.getMessage(), "Erro", JOptionPane.WARNING_MESSAGE);
+        }
+    }//GEN-LAST:event_btnExcluirActionPerformed
 
     /**
      * @param args the command line arguments
