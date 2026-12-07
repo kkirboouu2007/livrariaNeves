@@ -1,9 +1,10 @@
 # Sistema de Gerenciamento de Vendas NEVES
 
 Sistema projetado para o gerenciamento simples e eficiente de dados essenciais para operações comerciais na Livraria Neves.
-Ainda em estágios iniciais mas já em estado suficiente para implementação em produção, com as principais funções já devidamente implementadas.
 
-### Funcionalidades implementadas
+Em estágios iniciais mas já em estado suficiente para implementação em produção, com as principais funções já devidamente implementadas.
+
+## Funcionalidades implementadas
 
 - Conexão com SGDB MariaDB/MySQL via Hibernate
 - Listagem dos dados cadastrados
@@ -14,7 +15,7 @@ Ainda em estágios iniciais mas já em estado suficiente para implementação em
 	- Livros presentes no estoque
 	- Vendas realizadas
 
-### Tecnologias utilizadas
+## Tecnologias utilizadas
 
 - Plataforma Java (OpenJDK 17)
 - SGBD MariaDB (Ver. 13.1.2-1)
@@ -22,6 +23,6 @@ Ainda em estágios iniciais mas já em estado suficiente para implementação em
 - MySQL Workbench (Ver. 8.0.47-5)
 - Git (Ver. 2.56.1-1)
 
-### Créditos de desenvolvimento
+## Créditos de desenvolvimento
 
 - kkirboouu2007 (Gabriel Jacaúna)
