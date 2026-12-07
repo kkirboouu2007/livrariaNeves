@@ -70,6 +70,11 @@ public class editorasVIEW extends javax.swing.JFrame {
         btnAtualizar.setFont(new java.awt.Font("Liberation Sans", 1, 18)); // NOI18N
         btnAtualizar.setForeground(new java.awt.Color(255, 255, 255));
         btnAtualizar.setText("Atualizar");
+        btnAtualizar.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btnAtualizarActionPerformed(evt);
+            }
+        });
 
         btnCadastrar.setBackground(new java.awt.Color(15, 182, 106));
         btnCadastrar.setFont(new java.awt.Font("Liberation Sans", 1, 18)); // NOI18N
@@ -175,8 +180,8 @@ public class editorasVIEW extends javax.swing.JFrame {
                         "Confirmação", JOptionPane.YES_NO_OPTION);
                 if (escolha == JOptionPane.YES_OPTION) {
                     String id = (String) tblEditoras.getValueAt(tblEditoras.getSelectedRow(), 0);
-                    LivrosDAO lDAO = new LivrosDAO();
-                    lDAO.excluir(Integer.parseInt(id));
+                    EditorasDAO eDAO = new EditorasDAO();
+                    eDAO.excluir(Integer.parseInt(id));
                     JOptionPane.showMessageDialog(null, "Editora com ID " + id + " excluída com sucesso do sistema. Por favor, feche a listagem e abra novamente para atualizar os dados exibidos.",
                             "Sucesso", JOptionPane.INFORMATION_MESSAGE);
                 } else {
@@ -189,6 +194,24 @@ public class editorasVIEW extends javax.swing.JFrame {
             JOptionPane.showMessageDialog(this, "Ocorreu uma falha:\n" + ex.getMessage(), "Erro", JOptionPane.WARNING_MESSAGE);
         }
     }//GEN-LAST:event_btnExcluirActionPerformed
+
+    private void btnAtualizarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnAtualizarActionPerformed
+        try {
+            if (tblEditoras.getSelectedRow() >= 0) {
+                String id = (String) tblEditoras.getValueAt(tblEditoras.getSelectedRow(), 0);
+                EditorasDAO eDAO = new EditorasDAO();
+                Editoras e = eDAO.pesquisar(Integer.parseInt(id));
+                cadastroEditoraVIEW cadastro = new cadastroEditoraVIEW();
+                cadastro.preencheDadosRegistrados(e);
+                cadastro.setVisible(true);
+                this.dispose();
+            } else {
+                JOptionPane.showMessageDialog(null, "Selecione uma linha na tabela a ser atualizada.", "Operação cancelada", JOptionPane.INFORMATION_MESSAGE);
+            }
+        } catch (Exception ex) {
+            JOptionPane.showMessageDialog(this, "Ocorreu uma falha:\n" + ex.getMessage(), "Erro", JOptionPane.WARNING_MESSAGE);
+        }
+    }//GEN-LAST:event_btnAtualizarActionPerformed
 
     /**
      * @param args the command line arguments

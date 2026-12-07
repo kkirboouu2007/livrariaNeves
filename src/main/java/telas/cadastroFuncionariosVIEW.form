@@ -123,7 +123,7 @@
             <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
               <Font name="Liberation Sans" size="24" style="1"/>
             </Property>
-            <Property name="text" type="java.lang.String" value="Cadastro de funcion&#xe1;rio"/>
+            <Property name="text" type="java.lang.String" value="Registro de funcion&#xe1;rio"/>
           </Properties>
         </Component>
         <Component class="javax.swing.JLabel" name="lblNome">

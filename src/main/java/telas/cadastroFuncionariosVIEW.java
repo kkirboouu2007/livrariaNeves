@@ -1,7 +1,3 @@
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/GUIForms/JFrame.java to edit this template
- */
 package telas;
 
 import books.livrarianeves.classes.Funcionarios;
@@ -16,6 +12,16 @@ public class cadastroFuncionariosVIEW extends javax.swing.JFrame {
 
     public cadastroFuncionariosVIEW() {
         initComponents();
+    }
+
+    private Funcionarios funcionarioEdicao = null;
+
+    public void preencheDadosRegistrados(Funcionarios f) {
+        txtNome.setText(f.getNome());
+        cbxCargo.setSelectedItem(f.getCargo());
+        txtUsername.setText(f.getUsername());
+
+        funcionarioEdicao = f;
     }
 
     /**
@@ -45,7 +51,7 @@ public class cadastroFuncionariosVIEW extends javax.swing.JFrame {
         jPanel1.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0), 10));
 
         lblTitulo.setFont(new java.awt.Font("Liberation Sans", 1, 24)); // NOI18N
-        lblTitulo.setText("Cadastro de funcionário");
+        lblTitulo.setText("Registro de funcionário");
 
         lblNome.setFont(new java.awt.Font("Liberation Sans", 1, 14)); // NOI18N
         lblNome.setText("Nome:");
@@ -150,31 +156,42 @@ public class cadastroFuncionariosVIEW extends javax.swing.JFrame {
     private void btnVoltarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnVoltarActionPerformed
         int escolha = JOptionPane.showConfirmDialog(null, "Tem certeza de que deseja voltar? Quaisquer dados não salvos serão perdidos.",
                 "Confirmação", JOptionPane.YES_NO_OPTION);
-            if (escolha == JOptionPane.YES_OPTION) {
-                funcionariosVIEW funcionarios = new funcionariosVIEW();
-                funcionarios.setVisible(true);
-                this.dispose();
-            } else {
-            }
+        if (escolha == JOptionPane.YES_OPTION) {
+            funcionariosVIEW funcionarios = new funcionariosVIEW();
+            funcionarios.setVisible(true);
+            this.dispose();
+        } else {
+        }
     }//GEN-LAST:event_btnVoltarActionPerformed
 
     private void btnSalvarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnSalvarActionPerformed
+        Funcionarios f = new Funcionarios();
+        if (funcionarioEdicao != null) {
+            f = funcionarioEdicao;
+        }
+
         String nome = txtNome.getText();
         String cargo = cbxCargo.getSelectedItem().toString();
         String username = txtUsername.getText();
 
-        Funcionarios f = new Funcionarios();
-        f.setNome(nome);
-        f.setCargo(cargo);
-        f.setUsername(username);
+        try {
+            f.setNome(nome);
+            f.setCargo(cargo);
+            f.setUsername(username);
 
-        FuncionariosDAO fDAO = new FuncionariosDAO();
-        fDAO.cadastrar(f);
-
-        JOptionPane.showMessageDialog(null, "Funcionário cadastrado com sucesso! Informações incluídas no sistema: \n"
-                + "\nNome: " + nome
-                + "\nCargo atribuído: " + cargo
-                + "\nNome de usuário (Username): " + username);
+            FuncionariosDAO fDAO = new FuncionariosDAO();
+            if (funcionarioEdicao == null) {
+                fDAO.cadastrar(f);
+            } else {
+                fDAO.atualizar(f);
+            }
+            JOptionPane.showMessageDialog(null, "Funcionário registrado com sucesso! Informações incluídas no sistema: \n"
+                    + "\nNome: " + nome
+                    + "\nCargo atribuído: " + cargo
+                    + "\nNome de usuário (Username): " + username);
+        } catch (Exception ex) {
+            JOptionPane.showMessageDialog(this, "Ocorreu uma falha:\n" + ex.getMessage(), "Erro", JOptionPane.WARNING_MESSAGE);
+        }
 
         txtNome.setText("");
         txtUsername.setText("");

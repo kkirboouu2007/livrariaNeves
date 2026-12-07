@@ -26,6 +26,29 @@ public class EditorasDAO {
         }
     }
 
+    public Editoras pesquisar(int id) {
+        EntityManager em = JPAUtil.getEm();
+        try {
+            return em.find(Editoras.class, id);
+        } finally {
+            JPAUtil.closeEm();
+        }
+    }
+
+    public void atualizar(Editoras e) {
+        EntityManager em = JPAUtil.getEm();
+        try {
+            em.getTransaction().begin();
+            em.merge(e);
+            em.getTransaction().commit();
+        } catch (Exception ex) {
+            em.getTransaction().rollback();
+            throw ex;
+        } finally {
+            JPAUtil.closeEm();
+        }
+    }
+
     public static List<Editoras> listar() {
         EntityManager em = JPAUtil.getEm();
         List<Editoras> editoras = null;
@@ -39,8 +62,8 @@ public class EditorasDAO {
         }
         return editoras;
     }
-    
-        public void excluir(int id) {
+
+    public void excluir(int id) {
         EntityManager em = JPAUtil.getEm();
         try {
             Editoras editora = em.find(Editoras.class, id);

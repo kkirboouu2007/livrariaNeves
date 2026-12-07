@@ -27,6 +27,7 @@ telas/cadastroFuncionariosVIEW$2.class
 telas/vendasVIEW$4.class
 telas/loginVIEW.class
 telas/vendasVIEW$1.class
+telas/clientesVIEW$5.class
 telas/livrosVIEW.class
 telas/dashboardVIEW$3.class
 telas/loginVIEW$2.class
@@ -34,6 +35,7 @@ telas/livrosVIEW$3.class
 books/livrarianeves/classes/Clientes.class
 telas/editorasVIEW$2.class
 books/livrarianeves/classes/EditorasDAO.class
+telas/editorasVIEW$5.class
 books/livrarianeves/LivrariaNeves.class
 telas/cadastroVendasVIEW.class
 telas/loginVIEW$4.class
@@ -48,6 +50,7 @@ telas/cadastroClientesVIEW$2.class
 telas/editorasVIEW.class
 telas/cadastroFuncionariosVIEW$3.class
 telas/editorasVIEW$3.class
+telas/vendasVIEW$5.class
 books/livrarianeves/classes/ItemVenda.class
 telas/cadastroEditoraVIEW$3.class
 telas/clientesVIEW$4.class
@@ -68,4 +71,5 @@ telas/dashboardVIEW$2.class
 telas/livrosVIEW$1.class
 telas/funcionariosVIEW$2.class
 books/livrarianeves/persistencia/JPAUtil.class
+telas/funcionariosVIEW$5.class
 telas/dashboardVIEW$5.class

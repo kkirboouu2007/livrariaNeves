@@ -55,7 +55,7 @@ public class funcionariosVIEW extends javax.swing.JFrame {
         lblTitulo.setText("Quadro de Funcionários");
 
         tblFuncionarios.setFont(new java.awt.Font("Liberation Sans", 0, 13)); // NOI18N
-        String[] colunas = { "ID", "Nome", "Telefone", "E-mail" };
+        String[] colunas = { "ID", "Nome", "Cargo", "Username" };
         DefaultTableModel modelo = new DefaultTableModel(colunas, 0);
 
         List<Funcionarios> funcionarios = FuncionariosDAO.listar();
@@ -77,6 +77,11 @@ public class funcionariosVIEW extends javax.swing.JFrame {
         btnAtualizar.setFont(new java.awt.Font("Liberation Sans", 1, 18)); // NOI18N
         btnAtualizar.setForeground(new java.awt.Color(255, 255, 255));
         btnAtualizar.setText("Atualizar");
+        btnAtualizar.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btnAtualizarActionPerformed(evt);
+            }
+        });
 
         btnCadastrar.setBackground(new java.awt.Color(15, 182, 106));
         btnCadastrar.setFont(new java.awt.Font("Liberation Sans", 1, 18)); // NOI18N
@@ -182,8 +187,8 @@ public class funcionariosVIEW extends javax.swing.JFrame {
                         "Confirmação", JOptionPane.YES_NO_OPTION);
                 if (escolha == JOptionPane.YES_OPTION) {
                     String id = (String) tblFuncionarios.getValueAt(tblFuncionarios.getSelectedRow(), 0);
-                    LivrosDAO lDAO = new LivrosDAO();
-                    lDAO.excluir(Integer.parseInt(id));
+                    FuncionariosDAO fDAO = new FuncionariosDAO();
+                    fDAO.excluir(Integer.parseInt(id));
                     JOptionPane.showMessageDialog(null, "Funcionário(a) com ID " + id + " excluído(a) com sucesso do sistema. Por favor, feche a listagem e abra novamente para atualizar os dados exibidos.",
                             "Sucesso", JOptionPane.INFORMATION_MESSAGE);
                 } else {
@@ -196,6 +201,24 @@ public class funcionariosVIEW extends javax.swing.JFrame {
             JOptionPane.showMessageDialog(this, "Ocorreu uma falha:\n" + ex.getMessage(), "Erro", JOptionPane.WARNING_MESSAGE);
         }
     }//GEN-LAST:event_btnExcluirActionPerformed
+
+    private void btnAtualizarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnAtualizarActionPerformed
+        try {
+            if (tblFuncionarios.getSelectedRow() >= 0) {
+                String id = (String) tblFuncionarios.getValueAt(tblFuncionarios.getSelectedRow(), 0);
+                FuncionariosDAO fDAO = new FuncionariosDAO();
+                Funcionarios f = fDAO.pesquisar(Integer.parseInt(id));
+                cadastroFuncionariosVIEW cadastro = new cadastroFuncionariosVIEW();
+                cadastro.preencheDadosRegistrados(f);
+                cadastro.setVisible(true);
+                this.dispose();
+            } else {
+                JOptionPane.showMessageDialog(null, "Selecione uma linha na tabela a ser atualizada.", "Operação cancelada", JOptionPane.INFORMATION_MESSAGE);
+            }
+        } catch (Exception ex) {
+            JOptionPane.showMessageDialog(this, "Ocorreu uma falha:\n" + ex.getMessage(), "Erro", JOptionPane.WARNING_MESSAGE);
+        }
+    }//GEN-LAST:event_btnAtualizarActionPerformed
 
     /**
      * @param args the command line arguments

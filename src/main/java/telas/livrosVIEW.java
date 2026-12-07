@@ -208,11 +208,21 @@ public class livrosVIEW extends javax.swing.JFrame {
     }//GEN-LAST:event_btnExcluirActionPerformed
 
     private void btnAtualizarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnAtualizarActionPerformed
-/*        try {
-            if (tblLivros.getSelectedRow() >= 0){
-                
+        try {
+            if (tblLivros.getSelectedRow() >= 0) {
+                String id = (String) tblLivros.getValueAt(tblLivros.getSelectedRow(), 0);
+                LivrosDAO lDAO = new LivrosDAO();
+                Livros l = lDAO.pesquisar(Integer.parseInt(id));
+                cadastroLivrosVIEW cadastro = new cadastroLivrosVIEW();
+                cadastro.preencheDadosRegistrados(l);
+                cadastro.setVisible(true);
+                this.dispose();
+            } else {
+                JOptionPane.showMessageDialog(null, "Selecione uma linha na tabela a ser atualizada.", "Operação cancelada", JOptionPane.INFORMATION_MESSAGE);
             }
-       } */
+        } catch (Exception ex) {
+            JOptionPane.showMessageDialog(this, "Ocorreu uma falha:\n" + ex.getMessage(), "Erro", JOptionPane.WARNING_MESSAGE);
+        }
     }//GEN-LAST:event_btnAtualizarActionPerformed
 
     /**

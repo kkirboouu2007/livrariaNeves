@@ -6,7 +6,6 @@ package telas;
 
 import books.livrarianeves.classes.Clientes;
 import books.livrarianeves.classes.ClientesDAO;
-import books.livrarianeves.classes.LivrosDAO;
 import java.util.List;
 import javax.swing.JOptionPane;
 import javax.swing.table.DefaultTableModel;
@@ -78,6 +77,11 @@ public class clientesVIEW extends javax.swing.JFrame {
         btnAtualizar.setFont(new java.awt.Font("Liberation Sans", 1, 18)); // NOI18N
         btnAtualizar.setForeground(new java.awt.Color(255, 255, 255));
         btnAtualizar.setText("Atualizar");
+        btnAtualizar.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btnAtualizarActionPerformed(evt);
+            }
+        });
 
         btnCadastrar.setBackground(new java.awt.Color(15, 182, 106));
         btnCadastrar.setFont(new java.awt.Font("Liberation Sans", 1, 18)); // NOI18N
@@ -165,8 +169,8 @@ public class clientesVIEW extends javax.swing.JFrame {
     }// </editor-fold>//GEN-END:initComponents
 
     private void btnCadastrarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnCadastrarActionPerformed
-        cadastroClientesVIEW cliente = new cadastroClientesVIEW();
-        cliente.setVisible(true);
+        cadastroClientesVIEW cadastro = new cadastroClientesVIEW();
+        cadastro.setVisible(true);
         this.dispose();
     }//GEN-LAST:event_btnCadastrarActionPerformed
 
@@ -184,8 +188,8 @@ public class clientesVIEW extends javax.swing.JFrame {
                         "Confirmação", JOptionPane.YES_NO_OPTION);
                 if (escolha == JOptionPane.YES_OPTION) {
                     String id = (String) tblClientes.getValueAt(tblClientes.getSelectedRow(), 0);
-                    LivrosDAO lDAO = new LivrosDAO();
-                    lDAO.excluir(Integer.parseInt(id));
+                    ClientesDAO cDAO = new ClientesDAO();
+                    cDAO.excluir(Integer.parseInt(id));
                     JOptionPane.showMessageDialog(null, "Cliente com ID " + id + " excluído com sucesso do sistema. Por favor, feche a listagem e abra novamente para atualizar os dados exibidos.",
                             "Sucesso", JOptionPane.INFORMATION_MESSAGE);
                 } else {
@@ -198,6 +202,24 @@ public class clientesVIEW extends javax.swing.JFrame {
             JOptionPane.showMessageDialog(this, "Ocorreu uma falha:\n" + ex.getMessage(), "Erro", JOptionPane.WARNING_MESSAGE);
         }
     }//GEN-LAST:event_btnExcluirActionPerformed
+
+    private void btnAtualizarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnAtualizarActionPerformed
+        try {
+            if (tblClientes.getSelectedRow() >= 0) {
+                String id = (String) tblClientes.getValueAt(tblClientes.getSelectedRow(), 0);
+                ClientesDAO cDAO = new ClientesDAO();
+                Clientes c = cDAO.pesquisar(Integer.parseInt(id));
+                cadastroClientesVIEW cadastro = new cadastroClientesVIEW();
+                cadastro.preencheDadosRegistrados(c);
+                cadastro.setVisible(true);
+                this.dispose();
+            } else {
+                JOptionPane.showMessageDialog(null, "Selecione uma linha na tabela a ser atualizada.", "Operação cancelada", JOptionPane.INFORMATION_MESSAGE);
+            }
+        } catch (Exception ex) {
+            JOptionPane.showMessageDialog(this, "Ocorreu uma falha:\n" + ex.getMessage(), "Erro", JOptionPane.WARNING_MESSAGE);
+        }
+    }//GEN-LAST:event_btnAtualizarActionPerformed
 
     /**
      * @param args the command line arguments

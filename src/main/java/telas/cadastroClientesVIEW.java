@@ -19,6 +19,17 @@ public class cadastroClientesVIEW extends javax.swing.JFrame {
         initComponents();
     }
 
+    private Clientes clienteEdicao = null;
+
+    public void preencheDadosRegistrados(Clientes c) {
+        txtNome.setText(c.getNome());
+        txtEndereco.setText(c.getEndereco());
+        txtTelefone.setText(c.getTelefone());
+        txtEmail.setText(c.getEmail());
+
+        clienteEdicao = c;
+    }
+
     /**
      * This method is called from within the constructor to initialize the form.
      * WARNING: Do NOT modify this code. The content of this method is always
@@ -42,13 +53,13 @@ public class cadastroClientesVIEW extends javax.swing.JFrame {
         btnVoltar = new javax.swing.JButton();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
-        setTitle("CADASTRO DE EDITORA");
+        setTitle("REGISTRO DE EDITORA");
 
         jPanel1.setBackground(new java.awt.Color(246, 232, 234));
         jPanel1.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0), 10));
 
         lblTitulo.setFont(new java.awt.Font("Liberation Sans", 1, 24)); // NOI18N
-        lblTitulo.setText("Cadastro de cliente");
+        lblTitulo.setText("Registro de cliente");
 
         lblNome.setFont(new java.awt.Font("Liberation Sans", 1, 14)); // NOI18N
         lblNome.setText("Nome:");
@@ -89,9 +100,6 @@ public class cadastroClientesVIEW extends javax.swing.JFrame {
             .addGroup(jPanel1Layout.createSequentialGroup()
                 .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addGroup(jPanel1Layout.createSequentialGroup()
-                        .addGap(77, 77, 77)
-                        .addComponent(lblTitulo))
-                    .addGroup(jPanel1Layout.createSequentialGroup()
                         .addGap(40, 40, 40)
                         .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
                             .addGroup(jPanel1Layout.createSequentialGroup()
@@ -114,15 +122,18 @@ public class cadastroClientesVIEW extends javax.swing.JFrame {
                                 .addGroup(jPanel1Layout.createSequentialGroup()
                                     .addComponent(lblTelefone)
                                     .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                                    .addComponent(txtTelefone, javax.swing.GroupLayout.PREFERRED_SIZE, 200, javax.swing.GroupLayout.PREFERRED_SIZE))))))
+                                    .addComponent(txtTelefone, javax.swing.GroupLayout.PREFERRED_SIZE, 200, javax.swing.GroupLayout.PREFERRED_SIZE)))))
+                    .addGroup(jPanel1Layout.createSequentialGroup()
+                        .addGap(80, 80, 80)
+                        .addComponent(lblTitulo)))
                 .addContainerGap(43, Short.MAX_VALUE))
         );
         jPanel1Layout.setVerticalGroup(
             jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(jPanel1Layout.createSequentialGroup()
-                .addGap(35, 35, 35)
+                .addGap(41, 41, 41)
                 .addComponent(lblTitulo)
-                .addGap(53, 53, 53)
+                .addGap(47, 47, 47)
                 .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(lblNome)
                     .addComponent(txtNome, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
@@ -156,6 +167,8 @@ public class cadastroClientesVIEW extends javax.swing.JFrame {
             .addComponent(jPanel1, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
         );
 
+        getAccessibleContext().setAccessibleName("REGISTRO DE EDITORA");
+
         pack();
     }// </editor-fold>//GEN-END:initComponents
 
@@ -171,25 +184,37 @@ public class cadastroClientesVIEW extends javax.swing.JFrame {
     }//GEN-LAST:event_btnVoltarActionPerformed
 
     private void btnSalvarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnSalvarActionPerformed
-        String nome = txtNome.getText();
+        Clientes c = new Clientes();
+        if (clienteEdicao != null) {
+            c = clienteEdicao;
+        }
+
         String endereco = txtEndereco.getText();
         String telefone = txtTelefone.getText();
         String email = txtEmail.getText();
+        String nome = txtNome.getText();
 
-        Clientes c = new Clientes();
-        c.setNome(nome);
-        c.setEndereco(endereco);
-        c.setTelefone(telefone);
-        c.setEmail(email);
-        
-        ClientesDAO cDAO = new ClientesDAO();
-        cDAO.cadastrar(c);
+        try {
+            c.setNome(nome);
+            c.setEndereco(endereco);
+            c.setTelefone(telefone);
+            c.setEmail(email);
 
-        JOptionPane.showMessageDialog(null, "Cliente cadastrado com sucesso! Informações incluídas no sistema: \n"
-                + "\nNome: " + nome
-                + "\nEndereço: " + endereco
-                + "\nTelefone: " + telefone
-                + "\nEmail: " + email);
+            ClientesDAO cDAO = new ClientesDAO();
+            if(clienteEdicao == null) {
+                cDAO.cadastrar(c);
+            } else {
+                cDAO.atualizar(c);
+            }
+
+            JOptionPane.showMessageDialog(null, "Cliente registrado com sucesso! Informações incluídas no sistema: \n"
+                    + "\nNome: " + nome
+                    + "\nEndereço: " + endereco
+                    + "\nTelefone: " + telefone
+                    + "\nEmail: " + email);
+        } catch (Exception ex) {
+            JOptionPane.showMessageDialog(this, "Ocorreu uma falha:\n" + ex.getMessage(), "Erro", JOptionPane.WARNING_MESSAGE);
+        }
 
         txtNome.setText("");
         txtEndereco.setText("");

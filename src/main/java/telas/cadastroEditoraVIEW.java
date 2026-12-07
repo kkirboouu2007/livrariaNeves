@@ -15,6 +15,16 @@ import javax.swing.JOptionPane;
  */
 public class cadastroEditoraVIEW extends javax.swing.JFrame {
 
+    private Editoras editoraEdicao = null;
+
+    public void preencheDadosRegistrados(Editoras e) {
+        txtNome.setText(e.getNome());
+        txtEmail.setText(e.getEmail());
+        txtTelefone.setText(e.getTelefone());
+
+        editoraEdicao = e;
+    }
+
     public cadastroEditoraVIEW() {
         initComponents();
     }
@@ -40,13 +50,13 @@ public class cadastroEditoraVIEW extends javax.swing.JFrame {
         btnVoltar = new javax.swing.JButton();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
-        setTitle("CADASTRO DE EDITORA");
+        setTitle("REGISTRO DE EDITORA");
 
         jPanel1.setBackground(new java.awt.Color(246, 232, 234));
         jPanel1.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0), 10));
 
         lblTitulo.setFont(new java.awt.Font("Liberation Sans", 1, 24)); // NOI18N
-        lblTitulo.setText("Cadastro de editora");
+        lblTitulo.setText("Registro de editora");
 
         lblNome.setFont(new java.awt.Font("Liberation Sans", 1, 14)); // NOI18N
         lblNome.setText("Nome:");
@@ -141,6 +151,9 @@ public class cadastroEditoraVIEW extends javax.swing.JFrame {
             .addComponent(jPanel1, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
         );
 
+        getAccessibleContext().setAccessibleName("REGISTRO DE EDITORA");
+        getAccessibleContext().setAccessibleDescription("");
+
         pack();
     }// </editor-fold>//GEN-END:initComponents
 
@@ -156,22 +169,34 @@ public class cadastroEditoraVIEW extends javax.swing.JFrame {
     }//GEN-LAST:event_btnVoltarActionPerformed
 
     private void btnSalvarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnSalvarActionPerformed
+        Editoras e = new Editoras();
+        if (editoraEdicao != null) {
+            e = editoraEdicao;
+        }
+
         String nome = txtNome.getText();
         String telefone = txtTelefone.getText();
         String email = txtEmail.getText();
 
-        Editoras e = new Editoras();
-        e.setNome(nome);
-        e.setTelefone(telefone);
-        e.setEmail(email);
+        try {
+            e.setNome(nome);
+            e.setTelefone(telefone);
+            e.setEmail(email);
 
-        EditorasDAO eDAO = new EditorasDAO();
-        eDAO.cadastrar(e);
-
-        JOptionPane.showMessageDialog(null, "Editora cadastrada com sucesso! Informações incluídas no sistema: \n"
+            EditorasDAO eDAO = new EditorasDAO();
+            if(editoraEdicao == null){
+                eDAO.cadastrar(e);
+            } else {
+                eDAO.atualizar(e);
+            }
+            
+            JOptionPane.showMessageDialog(null, "Editora registrada com sucesso! Informações incluídas no sistema: \n"
                 + "\nNome: " + nome
                 + "\nTelefone: " + telefone
                 + "\nEmail: " + email);
+        } catch (Exception ex) {
+            JOptionPane.showMessageDialog(this, "Ocorreu uma falha:\n" + ex.getMessage(), "Erro", JOptionPane.WARNING_MESSAGE);
+        }
 
         txtNome.setText("");
         txtTelefone.setText("");

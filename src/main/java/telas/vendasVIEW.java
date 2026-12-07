@@ -80,6 +80,11 @@ public class vendasVIEW extends javax.swing.JFrame {
         btnAtualizar.setFont(new java.awt.Font("Liberation Sans", 1, 18)); // NOI18N
         btnAtualizar.setForeground(new java.awt.Color(255, 255, 255));
         btnAtualizar.setText("Atualizar");
+        btnAtualizar.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btnAtualizarActionPerformed(evt);
+            }
+        });
 
         btnCadastrar.setBackground(new java.awt.Color(15, 182, 106));
         btnCadastrar.setFont(new java.awt.Font("Liberation Sans", 1, 18)); // NOI18N
@@ -185,8 +190,8 @@ public class vendasVIEW extends javax.swing.JFrame {
                         "Confirmação", JOptionPane.YES_NO_OPTION);
                 if (escolha == JOptionPane.YES_OPTION) {
                     String id = (String) tblVendas.getValueAt(tblVendas.getSelectedRow(), 0);
-                    LivrosDAO lDAO = new LivrosDAO();
-                    lDAO.excluir(Integer.parseInt(id));
+                    VendasDAO vDAO = new VendasDAO();
+                    vDAO.excluir(Integer.parseInt(id));
                     JOptionPane.showMessageDialog(null, "Venda com ID " + id + " excluída com sucesso do sistema. Por favor, feche a listagem e abra novamente para atualizar os dados exibidos.",
                             "Sucesso", JOptionPane.INFORMATION_MESSAGE);
                 } else {
@@ -199,6 +204,24 @@ public class vendasVIEW extends javax.swing.JFrame {
             JOptionPane.showMessageDialog(this, "Ocorreu uma falha:\n" + ex.getMessage(), "Erro", JOptionPane.WARNING_MESSAGE);
         }
     }//GEN-LAST:event_btnExcluirActionPerformed
+
+    private void btnAtualizarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnAtualizarActionPerformed
+        try {
+            if (tblVendas.getSelectedRow() >= 0) {
+                String id = (String) tblVendas.getValueAt(tblVendas.getSelectedRow(), 0);
+                VendasDAO vDAO = new VendasDAO();
+                Vendas v = vDAO.pesquisar(Integer.parseInt(id));
+                cadastroVendasVIEW cadastro = new cadastroVendasVIEW();
+                cadastro.preencheDadosRegistrados(v);
+                cadastro.setVisible(true);
+                this.dispose();
+            } else {
+                JOptionPane.showMessageDialog(null, "Selecione uma linha na tabela a ser atualizada.", "Operação cancelada", JOptionPane.INFORMATION_MESSAGE);
+            }
+        } catch (Exception ex) {
+            JOptionPane.showMessageDialog(this, "Ocorreu uma falha:\n" + ex.getMessage(), "Erro", JOptionPane.WARNING_MESSAGE);
+        }
+    }//GEN-LAST:event_btnAtualizarActionPerformed
 
     /**
      * @param args the command line arguments

@@ -26,6 +26,29 @@ public class ClientesDAO {
         }
     }
     
+    public Clientes pesquisar(int id) {
+        EntityManager em = JPAUtil.getEm();
+        try {
+            return em.find(Clientes.class, id);
+        } finally {
+            JPAUtil.closeEm();
+        }
+    }
+    
+    public void atualizar(Clientes c){
+        EntityManager em = JPAUtil.getEm();
+        try{
+            em.getTransaction().begin();
+            em.merge(c);
+            em.getTransaction().commit();
+        } catch(Exception e){
+            em.getTransaction().rollback();
+            throw e;
+        } finally{
+            JPAUtil.closeEm();
+        }
+    }
+    
     public static List<Clientes> listar(){
         EntityManager em = JPAUtil.getEm();
         List<Clientes> clientes = null;

@@ -19,6 +19,20 @@ public class cadastroLivrosVIEW extends javax.swing.JFrame {
         initComponents();
     }
 
+    private Livros livroEdicao = null;
+
+    public void preencheDadosRegistrados(Livros l) {
+        fmtTxtEditoraId.setValue(l.getEditoraId());
+        txtNome.setText(l.getNome());
+        txtAutoria.setText(l.getAutoria());
+        txtGenero.setText(l.getGenero());
+        fmtTxtPreco.setValue(l.getPreco());
+        txtIsbn.setText(l.getIsbn());
+        fmtTxtEstoque.setValue(l.getEstoque());
+
+        livroEdicao = l;
+    }
+
     /**
      * This method is called from within the constructor to initialize the form.
      * WARNING: Do NOT modify this code. The content of this method is always
@@ -56,7 +70,7 @@ public class cadastroLivrosVIEW extends javax.swing.JFrame {
         jPanel1.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0), 10));
 
         lblTitulo.setFont(new java.awt.Font("Liberation Sans", 1, 24)); // NOI18N
-        lblTitulo.setText("Cadastro de livro");
+        lblTitulo.setText("Registro de livro");
 
         lblEditoraId.setFont(new java.awt.Font("Liberation Sans", 1, 14)); // NOI18N
         lblEditoraId.setText("ID da Editora:");
@@ -217,6 +231,11 @@ public class cadastroLivrosVIEW extends javax.swing.JFrame {
     }//GEN-LAST:event_btnVoltarActionPerformed
 
     private void btnSalvarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnSalvarActionPerformed
+        Livros l = new Livros();
+        if (livroEdicao != null) {
+            l = livroEdicao;
+        }
+
         String editoraId = fmtTxtEditoraId.getText();
         String nome = txtNome.getText();
         String autoria = txtAutoria.getText();
@@ -225,31 +244,42 @@ public class cadastroLivrosVIEW extends javax.swing.JFrame {
         String isbn = txtIsbn.getText();
         String estoque = fmtTxtEstoque.getText();
 
-        Livros l = new Livros();
-        l.setEditoraId(Integer.parseInt(editoraId));
-        l.setNome(nome);
-        l.setAutoria(autoria);
-        l.setGenero(genero);
-        l.setPreco(Double.parseDouble(preco));
-        l.setIsbn(isbn);
-        l.setEstoque(Integer.parseInt(estoque));
+        try {
+            l.setEditoraId(Integer.parseInt(editoraId));
+            l.setNome(nome);
+            l.setAutoria(autoria);
+            l.setGenero(genero);
+            l.setPreco(Double.parseDouble(preco));
+            l.setIsbn(isbn);
+            l.setEstoque(Integer.parseInt(estoque));
 
-        LivrosDAO lDAO = new LivrosDAO();
-        lDAO.cadastrar(l);
+            LivrosDAO lDAO = new LivrosDAO();
+            if (livroEdicao == null) {
+                lDAO.cadastrar(l);
+            } else {
+                lDAO.atualizar(l);
+            }
 
-        JOptionPane.showMessageDialog(null, "Livro cadastrado com sucesso! Informações incluídas no sistema: \n"
-                + "\nEditora associada: " + editoraId
-                + "\nNome do Livro: " + nome
-                + "\nAutor(a) do Livro: " + autoria
-                + "\nGênero(s): " + genero
-                + "\nPreço: R$" + preco
-                + "\nISBN: " + isbn
-                + "\nEstoque: " + estoque
-                        );
+            JOptionPane.showMessageDialog(null, "Livro cadastrado com sucesso! Informações incluídas no sistema: \n"
+                    + "\nEditora associada: " + editoraId
+                    + "\nNome do Livro: " + nome
+                    + "\nAutor(a) do Livro: " + autoria
+                    + "\nGênero(s): " + genero
+                    + "\nPreço: R$" + preco
+                    + "\nISBN: " + isbn
+                    + "\nEstoque: " + estoque
+            );
+        } catch (Exception ex) {
+            JOptionPane.showMessageDialog(this, "Ocorreu uma falha:\n" + ex.getMessage(), "Erro", JOptionPane.WARNING_MESSAGE);
+        }
 
         fmtTxtEditoraId.setText("");
         txtNome.setText("");
         txtAutoria.setText("");
+        txtGenero.setText("");
+        fmtTxtPreco.setText("");
+        txtIsbn.setText("");
+        fmtTxtEstoque.setText("");
     }//GEN-LAST:event_btnSalvarActionPerformed
 
     /**

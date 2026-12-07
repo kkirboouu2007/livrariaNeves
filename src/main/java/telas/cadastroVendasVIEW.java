@@ -1,7 +1,3 @@
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/GUIForms/JFrame.java to edit this template
- */
 package telas;
 
 import books.livrarianeves.classes.Vendas;
@@ -20,6 +16,18 @@ public class cadastroVendasVIEW extends javax.swing.JFrame {
      */
     public cadastroVendasVIEW() {
         initComponents();
+    }
+
+    private Vendas vendaEdicao = null;
+
+    public void preencheDadosRegistrados(Vendas v) {
+        fmtTxtCompradorId.setValue(v.getCompradorId());
+        fmtTxtVendedorId.setValue(v.getVendedorId());
+        fmtTxtLivrosVendidos.setValue(v.getLivrosVendidos());
+        fmtTxtDataCompra.setValue(v.getDataCompra());
+        fmtTxtValorTotal.setValue(v.getValorTotal());
+
+        vendaEdicao = v;
     }
 
     /**
@@ -48,7 +56,6 @@ public class cadastroVendasVIEW extends javax.swing.JFrame {
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
         setBackground(new java.awt.Color(255, 255, 255));
-        setPreferredSize(new java.awt.Dimension(475, 525));
         setResizable(false);
 
         jPanel1.setBackground(new java.awt.Color(246, 232, 234));
@@ -56,7 +63,7 @@ public class cadastroVendasVIEW extends javax.swing.JFrame {
         jPanel1.setMinimumSize(new java.awt.Dimension(475, 525));
 
         lblTitulo.setFont(new java.awt.Font("Liberation Sans", 1, 24)); // NOI18N
-        lblTitulo.setText("Cadastro de Venda");
+        lblTitulo.setText("Registro de Venda");
 
         lblCompradorId.setFont(new java.awt.Font("Liberation Sans", 1, 14)); // NOI18N
         lblCompradorId.setText("ID do Cliente:");
@@ -180,28 +187,40 @@ public class cadastroVendasVIEW extends javax.swing.JFrame {
     }// </editor-fold>//GEN-END:initComponents
 
     private void btnSalvarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnSalvarActionPerformed
+        Vendas v = new Vendas();
+        if (vendaEdicao != null) {
+            v = vendaEdicao;
+        }
+
         int compradorId = Integer.parseInt(fmtTxtCompradorId.getText());
         int vendedorId = Integer.parseInt(fmtTxtVendedorId.getText());
         int livrosVendidos = Integer.parseInt(fmtTxtLivrosVendidos.getText());
         LocalDate dataCompra = LocalDate.parse(fmtTxtDataCompra.getText());
         double valorTotal = Double.parseDouble(fmtTxtValorTotal.getText());
 
-        Vendas v = new Vendas();
-        v.setCompradorId(compradorId);
-        v.setVendedorId(vendedorId);
-        v.setDataCompra(dataCompra);
-        v.setLivrosVendidos(livrosVendidos);
-        v.setValorTotal(valorTotal);
+        try {
+            v.setCompradorId(compradorId);
+            v.setVendedorId(vendedorId);
+            v.setDataCompra(dataCompra);
+            v.setLivrosVendidos(livrosVendidos);
+            v.setValorTotal(valorTotal);
 
-        VendasDAO vDAO = new VendasDAO();
-        vDAO.cadastrar(v);
+            VendasDAO vDAO = new VendasDAO();
+            if (vendaEdicao == null) {
+                vDAO.cadastrar(v);
+            } else {
+                vDAO.atualizar(v);
+            }
 
-        JOptionPane.showMessageDialog(null, "Venda cadastrada com sucesso! Informações incluídas no sistema: \n"
-                + "\nID do Cliente: " + compradorId
-                + "\nID do Vendedor: " + vendedorId
-                + "\nData da compra: " + dataCompra
-                + "\nLivro(s) Vendido(s): " + livrosVendidos
-                + "\nValor total da compra: " + valorTotal);
+            JOptionPane.showMessageDialog(null, "Venda registrada com sucesso! Informações incluídas no sistema: \n"
+                    + "\nID do Cliente: " + compradorId
+                    + "\nID do Vendedor: " + vendedorId
+                    + "\nData da compra: " + dataCompra
+                    + "\nLivro(s) Vendido(s): " + livrosVendidos
+                    + "\nValor total da compra: " + valorTotal);
+        } catch (Exception ex) {
+            JOptionPane.showMessageDialog(this, "Ocorreu uma falha:\n" + ex.getMessage(), "Erro", JOptionPane.WARNING_MESSAGE);
+        }
 
         fmtTxtCompradorId.setText("");
         fmtTxtVendedorId.setText("");
@@ -212,7 +231,7 @@ public class cadastroVendasVIEW extends javax.swing.JFrame {
 
     private void btnVoltarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnVoltarActionPerformed
         int escolha = JOptionPane.showConfirmDialog(null, "Tem certeza de que deseja voltar? Quaisquer dados não salvos serão perdidos.",
-            "Confirmação", JOptionPane.YES_NO_OPTION);
+                "Confirmação", JOptionPane.YES_NO_OPTION);
         if (escolha == JOptionPane.YES_OPTION) {
             vendasVIEW vendas = new vendasVIEW();
             vendas.setVisible(true);
